@@ -935,7 +935,7 @@ document.addEventListener('click', function(e){
   setTimeout(function(){ btn.removeAttribute('data-buka-kunci'); }, 1000);
   // Panggil ulang fungsi aslinya lewat onclick-nya
   var oc = btn.getAttribute('onclick');
-  if(oc){ window[oc.split('(')[0].trim()](); }
+  if(oc){ eval(oc); }
 }, true); // <-- true ini penting, tangkap sebelum fungsi lain jalan
 
 // Tandai tombol jadi 🔒
