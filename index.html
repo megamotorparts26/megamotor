@@ -948,6 +948,49 @@ setInterval(function(){
     }
   });
 }, 800);
+
+// ===== AUTO LOGOUT =====
+var IDLE_MENIT = 1; // <-- ganti di sini, misal 10 atau 30
+var MAX_JAM = 8;     // <-- maksimal 1x login, ganti kalau mau 12
+var timerIdle = null;
+
+function doLogoutAuto(alasan){
+  localStorage.removeItem('mega_login');
+  var lg=document.getElementById('loginPage');
+  if(lg){ lg.style.display='flex'; }
+  var msg=document.getElementById('loginMsg');
+  if(msg){ msg.style.display='block'; msg.innerText=alasan; }
+  alert(alasan);
+}
+
+function resetTimerIdle(){
+  if(timerIdle) clearTimeout(timerIdle);
+  timerIdle = setTimeout(function(){
+    doLogoutAuto('⏰ Auto logout: tidak ada aktivitas selama '+IDLE_MENIT+' menit. Silakan login lagi.');
+  }, IDLE_MENIT * 60 * 1000);
+}
+
+function cekMaxSession(){
+  try{
+    var lu=JSON.parse(localStorage.getItem('mega_login')||'null');
+    if(!lu) return;
+    var loginAt = lu.loginAt || 0;
+    if(!loginAt) return;
+    if(Date.now() - loginAt > MAX_JAM * 60 * 60 * 1000){
+      doLogoutAuto('⏰ Sesi habis ('+MAX_JAM+' jam). Silakan login lagi.');
+    }
+  }catch(e){}
+}
+
+// Jalan setiap ada aktivitas
+['click','keydown','touchstart','mousemove','scroll'].forEach(function(ev){
+  document.addEventListener(ev, resetTimerIdle, true);
+});
+
+// Cek max session tiap 1 menit
+setInterval(cekMaxSession, 60*1000);
+resetTimerIdle();
+cekMaxSession();
 </script>
 </body>
 </html>
