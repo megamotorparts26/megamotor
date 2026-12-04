@@ -950,47 +950,33 @@ setInterval(function(){
 }, 800);
 
 // ===== AUTO LOGOUT =====
-var IDLE_MENIT = 15; // <-- ganti di sini, misal 10 atau 30
-var MAX_JAM = 8;     // <-- maksimal 1x login, ganti kalau mau 12
+var IDLE_MENIT = 15; // <-- ganti di sini kalau mau, misal 10 atau 30
 var timerIdle = null;
 
-function doLogoutAuto(alasan){
+function doLogoutIdle(){
+  // Kalau memang belum login, jangan ngapa-ngapain
+  // Biar tulisan "Auto logout" tidak muncul terus di halaman login
+  var lu = null;
+  try{ lu = JSON.parse(localStorage.getItem('mega_login')||'null'); }catch(e){}
+  if(!lu) return;
   localStorage.removeItem('mega_login');
-  var lg=document.getElementById('loginPage');
-  if(lg){ lg.style.display='flex'; }
-  var msg=document.getElementById('loginMsg');
-  if(msg){ msg.style.display='block'; msg.innerText=alasan; }
-  alert(alasan);
+  var lg = document.getElementById('loginPage');
+  if(lg) lg.style.display = 'flex';
+  var msg = document.getElementById('loginMsg');
+  if(msg){ msg.style.display='block'; msg.innerText='Auto logout : Silakan login kembali'; }
 }
 
 function resetTimerIdle(){
   if(timerIdle) clearTimeout(timerIdle);
-  timerIdle = setTimeout(function(){
-    doLogoutAuto('⏰ Auto logout: tidak ada aktivitas selama '+IDLE_MENIT+' menit. Silakan login lagi.');
-  }, IDLE_MENIT * 60 * 1000);
+  timerIdle = setTimeout(doLogoutIdle, IDLE_MENIT * 60 * 1000);
 }
 
-function cekMaxSession(){
-  try{
-    var lu=JSON.parse(localStorage.getItem('mega_login')||'null');
-    if(!lu) return;
-    var loginAt = lu.loginAt || 0;
-    if(!loginAt) return;
-    if(Date.now() - loginAt > MAX_JAM * 60 * 60 * 1000){
-      doLogoutAuto('⏰ Sesi habis ('+MAX_JAM+' jam). Silakan login lagi.');
-    }
-  }catch(e){}
-}
-
-// Jalan setiap ada aktivitas
+// Setiap ada aktivitas, timer diulang dari 0
 ['click','keydown','touchstart','mousemove','scroll'].forEach(function(ev){
   document.addEventListener(ev, resetTimerIdle, true);
 });
 
-// Cek max session tiap 1 menit
-setInterval(cekMaxSession, 60*1000);
 resetTimerIdle();
-cekMaxSession();
 </script>
 </body>
 </html>
