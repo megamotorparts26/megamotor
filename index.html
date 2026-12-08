@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MEGA MOTOR</title>
+<title>MEGA MOTOR - GUDANG</title>
 <style>
 :root{--p:#1e3a5f;--p2:#244a75;--bg:#eef2f7;--card:#fff;--b:#e2e8f0}
 *{box-sizing:border-box;font-family:Segoe UI,Inter,Roboto,sans-serif}
@@ -42,14 +42,15 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{background:#f8fafc;p
 <button id="sb-asset" onclick="go('asset')">🏢 Aset Perusahaan</button>
 <button id="sb-piutang" onclick="go('piutang')">📋 Piutang</button>
 <button id="sb-hutang" onclick="go('hutang')">💳 Hutang</button>
+<button id="sb-pembayaran" onclick="go('pembayaran')">💰 Pembayaran</button>
 <button id="sb-lap" onclick="go('lap')">📊 Laba Rugi</button>
 <button id="sb-neraca" onclick="go('neraca')">⚖️ Neraca</button>
 <button onclick="doLogoutMega()" style="padding:8px 12px;background:#ef4444;color:white;border:none;border-radius:8px;font-weight:bold;cursor:pointer">Logout</button>
 </div>
 <div class="main">
-<div id="v-dash"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px"><div class="card"><div style="font-size:11px;color:#64748b">TOTAL PENDAPATAN</div><div style="font-size:24px;font-weight:800" id="kOmset">Rp 0</div><div style="font-size:11px;color:#64748b"><span id="kJenis">0</span> Jenis</div></div><div class="card" style="border-left-color:#22c55e"><div style="font-size:11px;color:#64748b">LABA KOTOR</div><div style="font-size:24px;font-weight:800" id="kLabaDash">Rp 0</div></div><div class="card" style="border-left-color:#ef4444"><div style="font-size:11px;color:#64748b">JUMLAH TRANSAKSI</div><div style="font-size:24px;font-weight:800" id="kTrans">0</div></div><div class="card" style="border-left-color:#f59e0b"><div style="font-size:11px;color:#64748b">NILAI STOK</div><div style="font-size:24px;font-weight:800" id="kNilai">Rp 0</div><div style="font-size:11px;color:#64748b" id="kStok">0 pcs</div></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px"><div class="card" style="border-left-color:#ef4444"><div style="font-size:11px;color:#64748b">TOTAL PENGELUARAN</div><div style="font-size:20px;font-weight:800" id="kPeng">Rp 0</div></div><div class="card" style="border-left-color:#16a34a"><div style="font-size:11px;color:#64748b">LABA BERSIH</div><div style="font-size:20px;font-weight:800;color:#16a34a" id="kBersih">Rp 0</div></div><div class="card" style="border-left-color:#dc2626"><div style="font-size:11px;color:#64748b">TOTAL PIUTANG BELUM LUNAS</div><div style="font-size:20px;font-weight:800;color:#dc2626" id="kPiutangDash">Rp 0</div></div></div><div class="panel"><h3>Peringatan Stok Rendah</h3><div id="krit"></div></div><div class="panel"><h3>5 Transaksi Terakhir</h3><div id="lastJual"></div><div class="grid g2" style="margin-top:14px"><button class="btn btn-danger" onclick="resetTransaksi()">🗑️ Hapus Semua Transaksi</button><button class="btn btn-p" onclick="resetAll()" style="background:#111">⚠️ Reset Total</button></div></div></div>
-<div id="v-stok" style="display:none"><div class="panel"><div class="grid g3"><input id="sCari" placeholder="🔍 Cari kode atau nama barang..." oninput="rStok()"><select id="sFilter" onchange="rStok()"><option value="">Semua Status</option><option value="habis">Habis</option><option value="tipis">Menipis</option><option value="aman">Aman</option></select><select id="sKat" onchange="rStok()" style="padding:10px;border:1px solid #e2e8f0;border-radius:8px;background:white"><option value="">Semua Kategori</option></select></div></div><div class="panel"><table><thead><tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th id="thBeliStok">Beli</th>
-<th id="thJualStok">Jual A/B</th><th>Stok</th><th>Satuan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbStok"></tbody></table>
+<div id="v-dash"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px"><div class="card"><div style="font-size:11px;color:#64748b">TOTAL PENDAPATAN</div><div style="font-size:24px;font-weight:800" id="kOmset">Rp 0</div><div style="font-size:11px;color:#64748b"><span id="kJenis">0</span> Jenis</div></div><div class="card" style="border-left-color:#22c55e"><div style="font-size:11px;color:#64748b">LABA KOTOR</div><div style="font-size:24px;font-weight:800" id="kLabaDash">Rp 0</div></div><div class="card" style="border-left-color:#ef4444"><div style="font-size:11px;color:#64748b">JUMLAH TRANSAKSI</div><div style="font-size:24px;font-weight:800" id="kTrans">0</div></div><div class="card" style="border-left-color:#f59e0b"><div style="font-size:11px;color:#64748b">NILAI STOK</div><div style="font-size:24px;font-weight:800" id="kNilai">Rp 0</div><div style="font-size:11px;color:#64748b" id="kStok">0 pcs</div></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px"><div class="card" style="border-left-color:#ef4444"><div style="font-size:11px;color:#64748b">TOTAL PENGELUARAN</div><div style="font-size:20px;font-weight:800" id="kPeng">Rp 0</div></div><div class="card" style="border-left-color:#16a34a"><div style="font-size:11px;color:#64748b">LABA BERSIH</div><div style="font-size:20px;font-weight:800;color:#16a34a" id="kBersih">Rp 0</div></div><div class="card" style="border-left-color:#dc2626"><div style="font-size:11px;color:#64748b">TOTAL PIUTANG BELUM LUNAS</div><div style="font-size:20px;font-weight:800;color:#dc2626" id="kPiutangDash">Rp 0</div></div></div><div class="panel"><h3>Peringatan Stok Rendah</h3><div id="krit"></div></div><div class="panel"><h3>5 Transaksi Terakhir</h3><div id="lastJual"></div><div class="grid g2" style="margin-top:14px"><button class="btn btn-danger" onclick="resetTransaksi()">🗑️ Hapus Semua Transaksi</button><button class="btn btn-p" onclick="resetAll()" style="background:#111">⚠️ Reset Total</button><div class="panel"><h3>💾 Backup Database</h3><p style="font-size:12px;color:#64748b">Simpan semua data (Stok, Jual, Beli, Piutang, Hutang, Pembayaran, Aset) jadi 1 file. Simpan file-nya di HP / Google Drive.</p><button class="btn btn-g" onclick="exportBackup()">⬇ Export Backup</button> <button class="btn btn-p" onclick="document.getElementById('fileBackup').click()">⬆ Import Backup</button><input type="file" id="fileBackup" accept=".json" style="display:none" onchange="importBackup(event)"></div></div></div></div>
+<div id="v-stok" style="display:none"><div class="panel"><div class="grid g3"><input id="sCari" placeholder="🔍 Cari kode atau nama barang..." oninput="rStok()"><select id="sFilter" onchange="rStok()"><option value="">Semua Status</option><option value="habis">Habis</option><option value="tipis">Menipis</option><option value="aman">Aman</option></select><select id="sKat" onchange="rStok()" style="padding:10px;border:1px solid #e2e8f0;border-radius:8px;background:white"><option value="">Semua Kategori</option></select></div></div><div class="panel"><table><thead><tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th id="thBeliStok">Harga Beli</th>
+<th id="thJualStok">Harga Jual</th><th>Stok</th><th>Satuan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbStok"></tbody></table>
 <div class="panel no-print" style="border-left-color:#16a34a">
   <h3>📥 Import Barang dari Excel</h3>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -66,6 +67,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{background:#f8fafc;p
 <div id="v-beli" style="display:none"><div class="panel"><h3>Transaksi Pembelian - Stok Otomatis Bertambah</h3><div class="grid g2"><input id="bNo" readonly><input id="bTgl" type="date"></div><input id="bSupplier" placeholder="Supplier / Toko Kulakan" style="margin-top:8px"><div style="position:relative;margin-top:8px"><label class="lbl">CARI BARANG</label><input id="bBarang" placeholder="🔍 Ketik Kode / Nama Barang" autocomplete="off" style="font-weight:700"><div id="bSaran" style="position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;max-height:240px;overflow-y:auto;z-index:50;display:none"></div></div><div class="grid g3" style="margin-top:8px"><div><label class="lbl">QTY MASUK</label><input id="bQty" type="number" value="1"></div><div><label class="lbl">HARGA BELI / PCS</label><input id="bHarga" type="number"></div><div><label class="lbl">TOTAL</label><input id="bTotal" readonly></div></div><div style="margin-top:8px"><label class="lbl">STATUS PEMBAYARAN</label><select id="bStatus"><option value="LUNAS">LUNAS - Tanpa Hutang</option><option value="BELUM BAYAR">BELUM BAYAR - Masuk Hutang</option></select></div><button class="btn btn-p" style="width:100%;margin-top:8px" onclick="addCartBeli()">+ Tambah ke Daftar Beli</button></div><div class="panel"><h3>Daftar Pembelian</h3><table><thead><tr><th>Kode</th><th>Item</th><th>Kategori</th><th>Qty</th><th>Total</th><th></th></tr></thead><tbody id="tbCartBeli"></tbody></table><div style="display:flex;justify-content:space-between;font-size:18px;margin-top:10px"><span>TOTAL BELI</span><b id="cbTot">Rp 0</b></div><button class="btn btn-g" style="width:100%;margin-top:8px" onclick="saveBeli()">Simpan Pembelian - Stok Bertambah</button></div><div class="panel"><h3>Riwayat Pembelian - <button onclick="printRiwayatBeli()">🖨 Cetak Riwayat Pembelian</button></h3><table><thead><tr><th>Tgl</th><th>No</th><th>Supplier</th><th>Total</th><th>Kode</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbBeliHist"></tbody></table></div></div>
 <div id="v-inv" style="display:none"><div class="panel"><div class="grid g2"><input id="iCari" placeholder="🔍 Cari Invoice" oninput="rInv()"></button></div></div><div class="panel"><table><thead><tr><th>No Invoice</th><th>Tgl</th><th>Cust</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbInv"></tbody></table></div></div>
 <div id="v-sj" style="display:none"><div class="panel"><div class="grid g2"><input id="sjCari" placeholder="🔍 Cari Surat Jalan" oninput="rSj()"></button></div></div><div class="panel"><table><thead><tr><th>No Surat Jalan</th><th>No Invoice</th><th>Cust</th><th>Tgl</th><th>Aksi</th></tr></thead><tbody id="tbSj"></tbody></table></div></div>
+<div id="v-pembayaran" style="display:none"><div class="panel"><h3>Pembayaran</h3><select id="fJenisBayar" onchange="rPembayaran()"><option value="SEMUA">SEMUA</option><option value="PIUTANG">PIUTANG SAJA</option><option value="HUTANG">HUTANG SAJA</option></select> <input id="cariBayar" placeholder="Cari nama / no / metode" oninput="rPembayaran()"><div>Total Piutang Diterima: <span id="totBayarPiutang">Rp 0</span> | Total Hutang Dibayar: <span id="totBayarHutang">Rp 0</span></div><table><thead><tr><th>Tgl</th><th>Jenis</th><th>No Ref</th><th>Nama</th><th>Jumlah</th><th>Sisa</th><th>Metode</th><th>Keterangan</th></tr></thead><tbody id="tbPembayaran"></tbody></table></div></div>
 <div id="v-piutang" style="display:none">
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px">
 <div class="card" style="border-left-color:#dc2626"><div style="font-size:11px;color:#64748b">TOTAL PIUTANG BELUM LUNAS</div><div style="font-size:22px;font-weight:800;color:#dc2626" id="kPiutangPage">Rp 0</div><div id="kPiutangJml" style="font-size:11px;color:#64748b">0 customer belum lunas</div></div>
@@ -77,7 +79,8 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{background:#f8fafc;p
 </div>
 <div id="v-peng" style="display:none"><div class="panel"><h3>Pengeluaran</h3><div class="grid g3"><input id="pTgl" type="date"><select id="pKategori"><option>Gaji</option><option>Sewa</option><option>Listrik</option><option>Transport</option><option>Lain</option></select><input id="pNominal" type="number" placeholder="Nominal"></div><input id="pKet" placeholder="Keterangan" style="margin-top:8px"><button class="btn btn-p" style="width:100%;margin-top:8px" onclick="simpanPengeluaran()">+ Simpan Pengeluaran</button></div><div class="panel"><h3>Riwayat Pengeluaran - <span id="pTotal">Total: Rp 0</span> - <button onclick="printRiwayatKeluar()">🖨 Cetak Riwayat Pengeluaran</button> <button onclick="hapusSemuaPengeluaranPermanen()" style="background:#dc3545;color:#fff;padding:6px 10px;border:none;border-radius:6px;margin-left:5px;">Hapus Semua Permanen</button></h3><table><thead><tr><th>Tgl</th><th>Kategori</th><th>Keterangan</th><th>Nominal</th><th>Aksi</th></tr></thead><tbody id="tbPeng"></tbody></table></div></div>
 <div id="v-asset" style="display:none"><div class="panel"><h3>Tambah Aset</h3><div class="grid g3"><input id="aNama" placeholder="Nama Aset - cth: Isuzu Traga"><select id="aKategori"><option>Kendaraan Operasional</option><option>Molding</option><option>Mesin</option><option>Peralatan</option><option>Gedung</option><option>Lain</option></select><input id="aTgl" type="date"></div><div class="grid g3" style="margin-top:8px"><input id="aHarga" type="number" placeholder="Harga Beli"><input id="aUmur" type="number" placeholder="Umur (bulan) - cth: 60"><input id="aSisa" type="number" placeholder="Nilai Sisa - cth: 0"></div><input id="aKet" placeholder="Keterangan / Lokasi - cth: Toko Cibadak" style="margin-top:8px"><button class="btn btn-p" style="width:100%;margin-top:8px" onclick="simpanAsset()">+ Simpan Aset</button></div><div class="panel"><h3>Daftar Aset - <span id="aTotal">Total Aset: Rp 0</span> | <span id="aBuku">Nilai Buku: Rp 0</span> | <span id="aSusut">Susut / Bln: Rp 0</span></h3><table><thead><tr><th>Nama</th><th>Kategori</th><th>Tgl Beli</th><th>Harga</th><th>Susut/bln</th><th>Nilai Buku</th><th>Aksi</th></tr></thead><tbody id="tbAsset"></tbody></table></div></div>
-<div id="v-hutang" style="display:none"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px"><div class="card" style="border-left-color:#ef4444"><div style="font-size:11px;color:#64748b">TOTAL HUTANG BELUM BAYAR</div><div style="font-size:22px;font-weight:800;color:#dc2626" id="kHutang">Rp 0</div><div id="kHutangJml" style="font-size:11px;color:#64748b">0 transaksi</div></div><div class="card" style="border-left-color:#16a34a"><div style="font-size:11px;color:#64748b">LUNAS BULAN INI</div><div style="font-size:22px;font-weight:800" id="kHutangLunas">Rp 0</div></div><div class="card"><div style="font-size:11px;color:#64748b">JUMLAH HUTANG</div><div style="font-size:22px;font-weight:800" id="kHutangHari">0</div></div></div><div class="panel"><div class="grid g2"><input id="hCari" placeholder="🔍 Cari supplier / no..." oninput="rHutang()"><button class="btn btn-g" onclick="bayarSemuaHutang()">Bayar Semua Yang Dicentang</button></div></div><div class="panel"><table><thead><tr><th><input type="checkbox" onchange="checkAllHutang(this.checked)"></th><th>Tgl</th><th>No Beli</th><th>Supplier</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbHutang"></tbody></table></div></div>
+<div id="v-hutang" style="display:none"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px"><div class="card" style="border-left-color:#ef4444"><div style="font-size:11px;color:#64748b">TOTAL HUTANG BELUM BAYAR</div><div style="font-size:22px;font-weight:800;color:#dc2626" id="kHutang">Rp 0</div><div id="kHutangJml" style="font-size:11px;color:#64748b">0 transaksi</div></div><div class="card" style="border-left-color:#16a34a"><div style="font-size:11px;color:#64748b">LUNAS BULAN INI</div><div style="font-size:22px;font-weight:800" id="kHutangLunas">Rp 0</div></div><div class="card"><div style="font-size:11px;color:#64748b">JUMLAH HUTANG</div><div style="font-size:22px;font-weight:800" id="kHutangHari">0</div></div></div><div class="panel"><h3>💳 Daftar Hutang Supplier<div class="grid g2"><input id="hCari" placeholder="🔍 Cari supplier / no..." oninput="rHutang()"><button class="btn btn-g" onclick="bayarSemuaHutang()">Bayar Semua Yang Dicentang</button></div></div><div class="panel"><table><thead><tr><th><input type="checkbox" onchange="checkAllHutang(this.checked)"></th><th>Tgl</th><th>No Beli</th><th>Supplier</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbHutang"></tbody></table></div><div class="panel"><h3>Riwayat Hutang Lunas</h3><table><thead><tr><th>Tgl</th><th>No</th><th>Supplier</th><th>Total</th><th>Status</th></tr></thead><tbody id="tbHutangLunas"></tbody></table></div>
+</div>
 <div id="v-lap" style="display:none"><div class="panel"><div class="grid g3"><input id="lStart" type="date"><input id="lEnd" type="date"><button class="btn btn-p" onclick="rLap()">Tampilkan</button></div><div style="margin-top:10px"><button class="btn btn-g" style="width:100%" onclick="cetakLabaRugi()">🖨️ CETAK LAPORAN LABA RUGI</button></div></div><div class="panel" id="lapCard"><div style="text-align:center;border-bottom:3px solid #111;padding-bottom:8px;margin-bottom:12px"><h2 style="margin:4px 0 0">MEGA MOTOR</h2><small>Jln. Cibadak No. 32 - Rawa Badak Utara Kec. Koja - Jakarta Utara</small><h3 style="margin:8px 0 0">Laporan Laba Rugi</h3><small id="lPeriode"></small></div><table><tbody><tr><td><b>Penjualan</b></td><td style="text-align:right" id="lrOmset">Rp 0</td></tr><tr><td>HPP</td><td style="text-align:right" id="lrHpp">Rp 0</td></tr><tr style="font-weight:800;background:#f8fafc;border-top:1px solid #000"><td>Laba Kotor</td><td style="text-align:right;color:#16a34a" id="lrKotor">Rp 0</td></tr><tr><td colspan="2" style="padding-top:12px"><b>Biaya (Pengeluaran)</b></td></tr><tr><td>Biaya Gaji</td><td style="text-align:right" id="lrGaji">Rp 0</td></tr><tr><td>Biaya Sewa</td><td style="text-align:right" id="lrSewa">Rp 0</td></tr><tr><td>Biaya Listrik</td><td style="text-align:right" id="lrListrik">Rp 0</td></tr><tr><td>Biaya Lain-Lain</td><td style="text-align:right" id="lrLain">Rp 0</td></tr>
 <tr><td>Biaya Penyusutan Aset</td><td style="text-align:right" id="lrSusut">Rp 0</td></tr><tr style="font-weight:800;background:#f1f5f9"><td>Total Pengeluaran</td><td style="text-align:right" id="lrTotal">Rp 0</td></tr><tr style="font-weight:800;font-size:18px;border-top:2px solid #111"><td>LABA BERSIH</td><td style="text-align:right;color:#16a34a" id="lrBersih">Rp 0</td></tr></tbody></table><div style="margin-top:12px;font-size:10px;color:#64748b;text-align:center">Dicetak: <span id="tglCetakLap"></span> | MEGA MOTOR</div></div></div>
 <div id="v-neraca" style="display:none"><div class="panel">
@@ -114,7 +117,7 @@ function tryFirebase(){
     return;
   }
   try{
-    firebase.initializeApp(firebaseConfig);
+    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     FB_DB = firebase.database();
     setSync('● Menghubungkan ke Firebase...', '#dbeafe', '#1e40af');
 
@@ -147,26 +150,27 @@ function loadFirebaseScript(){
   s.onload=function(){ var s2=document.createElement('script'); s2.src='https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js'; s2.onload=tryFirebase; s2.onerror=tryFirebase; document.head.appendChild(s2); };
   s.onerror=tryFirebase; document.head.appendChild(s);
 }
-var USERS={'admin':{pass:'mega123',nama:'Owner',role:'owner'},'kasir':{pass:'kasir123',nama:'Kasir',role:'kasir'},'gudang':{pass:'gudang123',nama:'Gudang',role:'gudang'},'tamu':{pass:'1234',nama:'Tamu',role:'viewer'}};
-function doLogin(){ var u=document.getElementById('loginUser').value.trim().toLowerCase(); var p=document.getElementById('loginPass').value.trim(); var msg=document.getElementById('loginMsg'); if(!u||!p){ msg.style.display='block'; msg.innerText='Isi username & password'; return; } if(USERS[u]&&USERS[u].pass===p){ localStorage.setItem('mega_login',JSON.stringify({username:u,nama:USERS[u].nama,role:USERS[u].role})); document.getElementById('loginPage').style.display='none'; applyRoleAccess(); return; } msg.style.display='block'; msg.innerText='Username / password salah!'; }
-function doLogoutMega(){ localStorage.removeItem('mega_login'); document.getElementById('loginPage').style.display='flex'; }
-function applyRoleAccess(){ var lu=JSON.parse(localStorage.getItem('mega_login')||'null'); if(!lu) return; var el=document.getElementById('userInfo'); if(el) el.innerText='Hi, '+(lu.nama||lu.username); document.querySelectorAll('.tabs button').forEach(function(b){ b.style.display=''; }); var fab=document.querySelector('.fab'); if(fab) fab.style.display=''; if(lu.role==='kasir'){ ['sb-sj','sb-lap','sb-peng','sb-asset','sb-neraca'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }); if(fab) fab.style.display='none'; go('jual'); } else if(lu.role==='gudang'){ ['sb-dash','sb-inv','sb-lap','sb-peng','sb-asset','sb-piutang','sb-hutang','sb-neraca'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }); go('stok'); } else if(lu.role==='viewer'){ ['sb-dash','sb-beli','sb-jual','sb-inv','sb-sj','sb-peng','sb-asset','sb-piutang','sb-hutang','sb-lap','sb-neraca'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }); if(fab) fab.style.display='none'; go('stok'); } }
-var DEF=[{k:"MM-001",n:"BATOK BELAKANG SUPRA X",b:12000,ja:15000,jb:14000},{k:"MM-002",n:"BATOK BELAKANG SUPRA X 125",b:11000,ja:14000,jb:13000},{k:"MM-003",n:"BATOK BELAKANG SUPRA FIT",b:12000,ja:15000,jb:14000},{k:"MM-004",n:"BATOK BELAKANG BEAT KARBU",b:10000,ja:13000,jb:12000},{k:"MM-005",n:"SPAKBOR DEPAN BEAT",b:12000,ja:15000,jb:14000},{k:"MM-006",n:"SPAKBOR DEPAN VARIO 160",b:24000,ja:28000,jb:27000},{k:"MM-007",n:"BATOK DEPAN BEAT 2020 + VISOR",b:25500,ja:32000,jb:30000},{k:"MM-008",n:"BATOK DEPAN VARIO 125",b:20000,ja:25000,jb:23000},{k:"MM-082",n:"TAMENG VARIO 125 + KECIL",b:22000,ja:27000,jb:25000},{k:"MM-126",n:"SAYAP MIO GT",b:17000,ja:21000,jb:20000}];
-var KATEGORI_LIST = JSON.parse(localStorage.getItem('mm_kategori') || '["MENTAHAN","CETAN","NARITA"]');
-function saveKategori(){ try{ localStorage.setItem('mm_kategori', JSON.stringify(KATEGORI_LIST)); if(typeof save==='function') save(); }catch(e){} }
+var USERS={'admin':{pass:'mega123',nama:'Owner',role:'owner'},'owner':{pass:'mega123',nama:'Owner',role:'owner'},'kasir':{pass:'kasir123',nama:'Kasir',role:'kasir'},'gudang':{pass:'gudang123',nama:'Gudang',role:'gudang'},'tamu':{pass:'1234',nama:'Tamu',role:'viewer'}};
+function doLogin(){ var u=document.getElementById('loginUser').value.trim().toLowerCase(); var p=document.getElementById('loginPass').value.trim(); var msg=document.getElementById('loginMsg'); if(!u||!p){ msg.style.display='block'; msg.innerText='Isi username & password'; return; } if(USERS[u]&&USERS[u].pass===p){ localStorage.setItem('gudang_login',JSON.stringify({username:u,nama:USERS[u].nama,role:USERS[u].role})); document.getElementById('loginPage').style.display='none'; applyRoleAccess(); return; } msg.style.display='block'; msg.innerText='Username / password salah!'; }
+function doLogoutMega(){ localStorage.removeItem('gudang_login'); document.getElementById('loginPage').style.display='flex'; }
+function applyRoleAccess(){ var lu=JSON.parse(localStorage.getItem('gudang_login')||'null'); if(!lu) return; var el=document.getElementById('userInfo'); if(el) el.innerText='Hi, '+(lu.nama||lu.username); document.querySelectorAll('.tabs button').forEach(function(b){ b.style.display=''; }); var fab=document.querySelector('.fab'); if(fab) fab.style.display=''; if(lu.role==='kasir'){ ['sb-sj','sb-lap','sb-peng','sb-asset','sb-neraca'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }); if(fab) fab.style.display='none'; go('jual'); } else if(lu.role==='gudang'){ ['sb-dash','sb-lap','sb-peng','sb-asset','sb-piutang','sb-hutang','sb-neraca','sb-pembayaran'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }); go('stok'); } else if(lu.role==='viewer'){ ['sb-dash','sb-beli','sb-jual','sb-inv','sb-sj','sb-peng','sb-asset','sb-piutang','sb-hutang','sb-lap','sb-neraca','sb-pembayaran'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }); if(fab) fab.style.display='none'; go('stok'); } }
+var DEF=[{k:"MM-001",n:"BATOK BELAKANG SUPRA X",b:12000,ja:15000,jb:14000},{k:"MM-002",n:"BATOK BELAKANG SUPRA X 125",b:11000,ja:14000,jb:13000},{k:"MM-003",n:"BATOK BELAKANG SUPRA FIT",b:12000,ja:15000,jb:14000}];
+var KATEGORI_LIST = JSON.parse(localStorage.getItem('gudang_kategori') || '["MENTAHAN","CETAN","NARITA"]');
+function saveKategori(){ try{ localStorage.setItem('gudang_kategori', JSON.stringify(KATEGORI_LIST)); if(typeof save==='function') save(); }catch(e){} }
 function renderKategori(pilih){ var el=document.getElementById('mKategori'); if(!el) return; el.innerHTML=''; KATEGORI_LIST.forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k; el.appendChild(o); }); if(pilih) el.value=pilih; }
 function kelolaKategori(){ var aksi=prompt('KELOLA KATEGORI\n\nKetik:\n- Nama kategori baru untuk TAMBAH\n- HAPUS:Nama untuk hapus\nContoh: HAPUS:Body'); if(!aksi) return; aksi=aksi.trim(); if(aksi.toUpperCase().indexOf('HAPUS:')===0){ var h=aksi.slice(6).trim(); var ix=KATEGORI_LIST.indexOf(h); if(ix<0) return alert('Kategori tidak ketemu: '+h); KATEGORI_LIST.splice(ix,1); }else{ if(KATEGORI_LIST.indexOf(aksi)>=0) return alert('Sudah ada: '+aksi); KATEGORI_LIST.push(aksi); } saveKategori(); renderKategori(aksi.toUpperCase().indexOf('HAPUS:')===0?'':aksi); alert('Kategori tersimpan!'); }
-var master=JSON.parse(localStorage.getItem('mega_kode_master')||'null'); if(!master){ master=DEF.map(function(o){ return {kode:o.k,nama:o.n,beli:o.b,jualA:o.ja,jualB:o.jb,satuan:"PCS",isi:1}; }); }
-var stok=JSON.parse(localStorage.getItem('mega_kode_stok')||'null'); if(!stok){ stok={}; master.forEach(function(b){ stok[b.kode]={s:20,nama:b.nama}; }); }
+var master=JSON.parse(localStorage.getItem('gudang_kode_master')||'null'); if(!master){ master=DEF.map(function(o){ return {kode:o.k,nama:o.n,beli:o.b,jualA:o.ja,jualB:o.jb,satuan:"PCS",isi:1}; }); }
+var stok=JSON.parse(localStorage.getItem('gudang_kode_stok')||'null'); if(!stok){ stok={}; master.forEach(function(b){ stok[b.kode]={s:20,nama:b.nama}; }); }
 // Tambahan biar tidak error - V14 tidak punya HutangBeli
 if(typeof hutangBeli === 'undefined') var hutangBeli = [];
 if(typeof peng === 'undefined') var peng = [];
 if(typeof hutang === 'undefined') var hutang = [];
 
-var jual=JSON.parse(localStorage.getItem('mega_kode_jual')||'[]'); var inv=JSON.parse(localStorage.getItem('mega_kode_inv')||'[]'); var sj=JSON.parse(localStorage.getItem('mega_kode_sj')||'[]'); var beli=JSON.parse(localStorage.getItem('mega_pembelian')||'[]'); var pengeluaran=JSON.parse(localStorage.getItem('mega_pengeluaran')||'[]'); var cart=[]; var cartBeli=[];
+var jual=JSON.parse(localStorage.getItem('gudang_kode_jual')||'[]'); var inv=JSON.parse(localStorage.getItem('gudang_kode_inv')||'[]'); var sj=JSON.parse(localStorage.getItem('gudang_kode_sj')||'[]'); var beli=JSON.parse(localStorage.getItem('gudang_pembelian')||'[]'); var pengeluaran=JSON.parse(localStorage.getItem('gudang_pengeluaran')||'[]'); var cart=[]; var cartBeli=[];
+var pembayaran=JSON.parse(localStorage.getItem('gudang_pembayaran')||'[]');
 function fmt(n){ return 'Rp '+Math.round(parseFloat(n)||0).toLocaleString('id-ID'); }
 function fmtTgl(iso){ if(!iso) return ""; var p=iso.split('-'); return p.length==3?p[2]+'-'+p[1]+'-'+p[0]:iso; }
-function persistLocal(){ try{ localStorage.setItem('mega_kode_master',JSON.stringify(master)); localStorage.setItem('mega_kode_stok',JSON.stringify(stok)); localStorage.setItem('mega_kode_jual',JSON.stringify(jual)); localStorage.setItem('mega_kode_inv',JSON.stringify(inv)); localStorage.setItem('mega_kode_sj',JSON.stringify(sj)); localStorage.setItem('mega_pembelian',JSON.stringify(beli)); localStorage.setItem('mega_pengeluaran',JSON.stringify(pengeluaran)); }catch(e){} }
+function persistLocal(){ try{ localStorage.setItem('gudang_kode_master',JSON.stringify(master)); localStorage.setItem('gudang_kode_stok',JSON.stringify(stok)); localStorage.setItem('gudang_kode_jual',JSON.stringify(jual)); localStorage.setItem('gudang_pembayaran', JSON.stringify(pembayaran)); localStorage.setItem('gudang_kode_inv',JSON.stringify(inv)); localStorage.setItem('gudang_kode_sj',JSON.stringify(sj)); localStorage.setItem('gudang_pembelian',JSON.stringify(beli)); localStorage.setItem('gudang_pengeluaran',JSON.stringify(pengeluaran)); }catch(e){} }
 function save(){
   window.pengeluaran = window.pengeluaran||window.peng||[]; window.peng = window.pengeluaran;
   if(window.setSyncStatus) window.setSyncStatus('● Menyimpan...', '#dbeafe', '#1e40af');
@@ -195,13 +199,14 @@ try{
     hutangBeli: window.hutangBeli||[],
     hutang: window.hutang||[],
     aset: window.aset||[],
+    pembayaran: window.pembayaran||[],
     modal: _modalVal,
     hutangBank: _hutangBankVal,
     nModal: _modalVal,
     nHutangBank: _hutangBankVal,
     lastUpdate: Date.now()
   };
-  try{ localStorage.setItem('mega_v16', JSON.stringify(data)); }catch(e){}
+  try{ localStorage.setItem('mega_gudang', JSON.stringify(data)); }catch(e){}
 if(window.fbRef && window.fbSet){
   if(window.setSyncStatus) window.setSyncStatus('● Menyimpan...', '#dbeafe', '#1e40af');
   window.fbSet(window.fbRef, data).then(function(){
@@ -216,6 +221,40 @@ if(window.fbRef && window.fbSet){
 }
 }
 window.save = save;
+function exportBackup(){
+  var data={versi:'V6',tanggal:new Date().toISOString(),master:window.master||[],stok:window.stok||{},beli:window.beli||[],jual:window.jual||[],inv:window.inv||[],sj:window.sj||[],pembayaran:window.pembayaran||[],pengeluaran:window.pengeluaran||[],aset:window.aset||[],kategoriList:window.KATEGORI_LIST||[],modal:window._lastModal||0,hutangBank:window._lastHutangBank||0};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='backup-mega-motor-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+  alert('✅ Backup data tersimpan');
+}
+function importBackup(ev){
+  var file=ev.target.files[0]; if(!file) return;
+  var rd=new FileReader();
+  rd.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(!d.master || !d.jual) return alert('❌ File backup tidak valid. Pilih file backup-mega-motor-*.json');
+      if(!confirm('Pulihkan backup tanggal '+fmtTgl((d.tanggal||'').slice(0,10))+'?\n\nSEMUA data sekarang akan diganti dengan isi backup. Lanjutkan?')) return;
+      window.master=d.master||[]; master=window.master;
+      window.stok=d.stok||{}; stok=window.stok;
+      window.beli=d.beli||[]; beli=window.beli;
+      window.jual=d.jual||[]; jual=window.jual;
+      window.inv=d.inv||[]; inv=window.inv;
+      window.sj=d.sj||[]; sj=window.sj;
+      window.pembayaran=d.pembayaran||[]; pembayaran=window.pembayaran;
+      window.pengeluaran=d.pengeluaran||[]; window.peng=window.pengeluaran; pengeluaran=window.pengeluaran;
+      window.aset=d.aset||[]; aset=window.aset;
+      if(d.kategoriList) { window.KATEGORI_LIST=d.kategoriList; }
+      window._lastModal=d.modal||0; window._lastHutangBank=d.hutangBank||0;
+      save();
+      if(typeof refreshAll==='function') refreshAll();
+      if(typeof rPembayaran==='function') rPembayaran();
+      alert('✅ Backup berhasil dipulihkan. Refresh halaman 1x kalau ada yang belum muncul.');
+    }catch(err){ alert('❌ Gagal baca backup: '+err.message); }
+  };
+  rd.readAsText(file); ev.target.value='';
+}
 // ===== IMPORT EXCEL V21 - SEPERTI V1, AUTO SYNC =====
 var _dataImportExcel = [];
 // ===== EXPORT STOK KE EXCEL V21 - KEBALIKAN IMPORT =====
@@ -251,7 +290,7 @@ window.exportStokExcel = function(){
       b.beli || 0,
       b.jualA || 0,
       b.jualB || 0,
-      b.jualC || Math.round((b.beli||0) * 1.1),
+      b.jualC || Math.round((b.beli||0) * 1),
       s,
       b.satuan || 'PCS'
     ]);
@@ -367,13 +406,34 @@ if(typeof hutangBeli === 'undefined') var hutangBeli = [];
 if(typeof hutang === 'undefined') var hutang = [];
 if(typeof peng === 'undefined') var peng = [];
 
-function refreshAll(){ ['rDash','rStok','rInv','rSj','rLap','rJualHist','rBeliHist','rPeng','rHutang','rPiutangPage','rNeraca','rHutangBeli','rInvBeli','rInvJual'].forEach(function(fn){ try{ if(typeof window[fn]==='function') window[fn](); }catch(e){} }); }
+function refreshAll(){ ['rDash','rStok','rInv','rSj','rLap','rJualHist','rBeliHist','rPeng','rHutang','rPiutangPage','rNeraca','rHutangBeli','rInvBeli','rInvJual','rPembayaran'].forEach(function(fn){ try{ if(typeof window[fn]==='function') window[fn](); }catch(e){} }); }
 function rHutangBeli(){ try{ if(typeof rHutang==='function') return rHutang(); }catch(e){} }
 function rInvBeli(){ try{ if(typeof rInv==='function') return rInv(); }catch(e){} }
 function rInvJual(){ try{ if(typeof rInv==='function') return rInv(); }catch(e){} }
-function genKode(){ var num=master.length+1; mKode.value='MM-'+String(num).padStart(3,'0'); }
-function go(t){ ['dash','stok','jual','beli','inv','sj','piutang','peng','asset','hutang','lap','neraca'].forEach(function(k){ var el=document.getElementById('v-'+k); if(el) el.style.display=k==t?'block':'none'; var sb=document.getElementById('sb-'+k); if(sb) sb.classList.toggle('active',k==t); }); if(t=='stok') rStok(); if(t=='inv') rInv(); if(t=='sj') rSj(); if(t=='dash') rDash(); if(t=='lap') rLap(); if(t=='peng') rPeng(); if(t=='hutang') rHutang(); if(t=='neraca') rNeraca(); if(t=='jual'){ initJual(); } if(t=='beli') initBeli(); }
-function rDash(){ var jenis=master.length; var tot=0,nil=0; master.forEach(function(b){ var s=(stok[b.kode]&&stok[b.kode].s)||0; tot+=s; nil+=s*b.beli; }); var om=jual.reduce(function(a,b){ return a+b.total; },0); var laba=jual.reduce(function(a,b){ return a+b.laba; },0); var peng=pengeluaran.reduce(function(a,b){ return a+(parseInt(b.nominal)||0); },0); var bersih=laba-peng; var piu=jual.reduce(function(a,b){ return a+(parseInt(b.piutang)||0); },0); kJenis.innerText=jenis; kStok.innerText=tot+' pcs'; kNilai.innerText=fmt(nil); kOmset.innerText=fmt(om); document.getElementById('kTrans').innerText=jual.length; document.getElementById('kLabaDash').innerText=fmt(laba); kPeng.innerText=fmt(peng); kBersih.innerText=fmt(bersih); document.getElementById('kPiutangDash').innerText=fmt(piu); var k=document.getElementById('krit'); k.innerHTML=''; master.forEach(function(b){ var s=(stok[b.kode]&&stok[b.kode].s)||0; if(s<10) k.innerHTML+='<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9"><span><span class="badge b-kode">'+b.kode+'</span> '+b.nama+'</span><span class="badge '+(s==0?'b-bad':'b-warn')+'">'+s+'</span></div>'; }); if(!k.innerHTML) k.innerHTML='<div style="color:#16a34a">Semua stok aman ✅</div>'; var lj=document.getElementById('lastJual'); lj.innerHTML=''; jual.slice(0,5).forEach(function(j){ lj.innerHTML+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1f5f9"><span><b>'+j.no+'</b> - '+j.cust+'</span><span><b>'+fmt(j.total)+'</b> - '+fmtTgl(j.tgl)+'</span></div>'; }); if(!jual.length) lj.innerHTML="<div style='color:#64748b'>Belum ada transaksi</div>"; }
+function genKode(){
+  var prefix='?';
+  var cur=(mKode.value||'').trim().toUpperCase();
+  var pm=cur.match(/^([A-Z]+)-/);
+  if(pm) prefix=pm[1];
+  var max=0;
+  master.forEach(function(b){
+    var m=(b.kode||'').match(/(\d+)$/);
+    if(m){ var n=parseInt(m[1],10); if(n>max) max=n; }
+  });
+  var baru='';
+  do{
+    max++;
+    var ada=false;
+    for(var i=0;i<master.length;i++){
+      var mm=(master[i].kode||'').match(/(\d+)$/);
+      if(mm && parseInt(mm[1],10)===max){ ada=true; break; }
+    }
+    if(!ada) baru=prefix+'-'+String(max).padStart(3,'0');
+  }while(!baru);
+  mKode.value=baru;
+}
+function go(t){ ['dash','stok','jual','beli','inv','sj','piutang','peng','asset','hutang','lap','neraca','pembayaran'].forEach(function(k){ var el=document.getElementById('v-'+k); if(el) el.style.display=k==t?'block':'none'; var sb=document.getElementById('sb-'+k); if(sb) sb.classList.toggle('active',k==t); }); if(t=='stok') rStok(); if(t=='inv') rInv(); if(t=='sj') rSj(); if(t=='dash') rDash(); if(t=='lap') rLap(); if(t=='peng') rPeng(); if(t=='hutang') rHutang(); if(t=='neraca') rNeraca(); if(t=='pembayaran') rPembayaran(); if(t=='piutang') rPiutangPage(); if(t=='jual'){ initJual(); } if(t=='beli') initBeli(); }
+function rDash(){ var jenis=master.length; var tot=0,nil=0; master.forEach(function(b){ var s=(stok[b.kode]&&stok[b.kode].s)||0; tot+=s; nil+=s*b.beli; }); var om=jual.reduce(function(a,b){ return a+b.total; },0); var laba=jual.reduce(function(a,b){ return a+b.laba; },0); var peng=pengeluaran.reduce(function(a,b){ return a+(parseInt(b.nominal)||0); },0); var susutBlnIni=0; (window.aset||[]).forEach(function(a){ var h=Number(a.harga)||0; var s=Number(a.sisa)||0; var u=Number(a.umur)||0; if(!h||!u) return; var b=new Date(a.tgl||new Date()); var now=new Date(); var pk=(now.getFullYear()-b.getFullYear())*12+(now.getMonth()-b.getMonth())+1; if(pk>0 && pk<=u) susutBlnIni+=(h-s)/u; }); var bersih=laba-peng-susutBlnIni; var piu=jual.reduce(function(a,b){ return a+(parseInt(b.piutang)||0); },0); kJenis.innerText=jenis; kStok.innerText=tot+' pcs'; kNilai.innerText=fmt(nil); kOmset.innerText=fmt(om); document.getElementById('kTrans').innerText=jual.length; document.getElementById('kLabaDash').innerText=fmt(laba); kPeng.innerText=fmt(peng); kBersih.innerText=fmt(bersih); document.getElementById('kPiutangDash').innerText=fmt(piu); var k=document.getElementById('krit'); k.innerHTML=''; master.forEach(function(b){ var s=(stok[b.kode]&&stok[b.kode].s)||0; if(s<10) k.innerHTML+='<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9"><span><span class="badge b-kode">'+b.kode+'</span> '+b.nama+'</span><span class="badge '+(s==0?'b-bad':'b-warn')+'">'+s+'</span></div>'; }); if(!k.innerHTML) k.innerHTML='<div style="color:#16a34a">Semua stok aman ✅</div>'; var lj=document.getElementById('lastJual'); lj.innerHTML=''; jual.slice(0,5).forEach(function(j){ lj.innerHTML+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1f5f9"><span><b>'+j.no+'</b> - '+j.cust+'</span><span><b>'+fmt(j.total)+'</b> - '+fmtTgl(j.tgl)+'</span></div>'; }); if(!jual.length) lj.innerHTML="<div style='color:#64748b'>Belum ada transaksi</div>"; }
 function renderFilterKategori(){ var el=document.getElementById('sKat'); if(!el) return; var cur=el.value; el.innerHTML='<option value="">Semua Kategori</option>'; KATEGORI_LIST.forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k; el.appendChild(o); }); el.value=cur; }
 function rStok(){
   renderFilterKategori();
@@ -382,8 +442,7 @@ function rStok(){
   var fk=document.getElementById('sKat')?document.getElementById('sKat').value:'';
   tbStok.innerHTML='';
 
-  var hideHarga = document.body.innerText.includes('Hi, Gudang') || document.body.innerText.includes('Hi, Tamu');
-
+  var _lu = null; try{ _lu = JSON.parse(localStorage.getItem('gudang_login')||'null'); }catch(e){} hideHarga = (_lu && (_lu.role==='gudang' || _lu.role==='viewer'));
   // Sembunyikan header-nya juga
   var hB = document.getElementById('thBeliStok'); if(hB) hB.style.display = hideHarga ? 'none' : '';
   var hJ = document.getElementById('thJualStok'); if(hJ) hJ.style.display = hideHarga ? 'none' : '';
@@ -408,12 +467,27 @@ function upS(k,v){ stok[k]={s:parseInt(v)||0,nama:(master.find(function(b){ retu
 function findBarang(val){ val=(val||'').trim().toUpperCase(); return master.find(function(x){ return x.kode.toUpperCase()===val; })||master.find(function(x){ return val.includes(x.kode.toUpperCase()); })||master.find(function(x){ return x.nama.toUpperCase().includes(val); }); }
 function initJual(){ var now=new Date(); jNo.value=jNo.value=nomorBaru('JUAL',jual); jTgl.value=now.toISOString().slice(0,10); jBarang.value=''; updH(); cart=[]; renderCart(); rJualHist(); }
 function renderSaran(q,el,listEl){ var s=document.getElementById(listEl); if(!s) return; var query=(q||'').toLowerCase().trim(); if(!query){ s.style.display='none'; return; } var f=master.filter(function(b){ return b.nama.toLowerCase().includes(query)||b.kode.toLowerCase().includes(query); }).slice(0,12); if(!f.length){ s.style.display='none'; return; } s.innerHTML=''; f.forEach(function(b){ var d=document.createElement('div'); d.className='saran-item'; d.innerHTML='<span class="badge b-kode">'+b.kode+'</span> <b>'+b.nama+'</b><br><small>Stok: '+((stok[b.kode]&&stok[b.kode].s)||0)+' | Jual A: '+fmt(b.jualA)+'</small>'; d.onclick=function(){ document.getElementById(el).value=b.kode; s.style.display='none'; if(el=='jBarang') updH(); if(el=='bBarang'){ bHarga.value=b.beli; updBeliTotal(); } }; s.appendChild(d); }); s.style.display='block'; }
-function updH(){ var b=findBarang(jBarang.value); if(!b){ if(jBarang.value.length>=1) renderSaran(jBarang.value,'jBarang','jSaran'); jLaba.innerHTML='<span style="color:#64748b">Ketik kode atau nama barang</span>'; document.getElementById('jNamaTampil').style.display='none'; return; } var g=document.getElementById('jGrade')?document.getElementById('jGrade').value:'A'; if(g=='A') jHarga.value=b.jualA; else if(g=='B') jHarga.value=b.jualB||b.jualA; else jHarga.value=Math.round(b.beli); jSatuan.value=b.satuan||'PCS'; var qty=parseInt(jQty.value)||0; var laba=(parseInt(jHarga.value)-b.beli)*qty; jLaba.innerHTML='<span style="background:#fef3c7;padding:3px 8px;border-radius:6px;font-family:monospace;font-weight:800">'+b.kode+'</span> <b>'+b.nama+'</b><br><span style="color:#16a34a">Laba: '+fmt(laba)+'</span> | Stok: '+((stok[b.kode]&&stok[b.kode].s)||0); var nt=document.getElementById('jNamaTampil'); nt.style.display='block'; document.getElementById('jNamaText').innerText=b.nama; document.getElementById('jKodeText').innerText=b.kode+' | Stok '+((stok[b.kode]&&stok[b.kode].s)||0)+' | '+fmtTgl(jTgl.value); }
+function updH(){ var b=findBarang(jBarang.value); if(!b){ if(jBarang.value.length>=1) renderSaran(jBarang.value,'jBarang','jSaran'); jLaba.innerHTML='<span style="color:#64748b">Ketik kode atau nama barang</span>'; document.getElementById('jNamaTampil').style.display='none'; return; } var g=document.getElementById('jGrade')?document.getElementById('jGrade').value:'A'; if(g=='A') jHarga.value=b.jualA; else if(g=='B') jHarga.value=b.jualB||b.jualA; else jHarga.value=Math.round(b.beli*1); jSatuan.value=b.satuan||'PCS'; var qty=parseInt(jQty.value)||0; var laba=(parseInt(jHarga.value)-b.beli)*qty; jLaba.innerHTML='<span style="background:#fef3c7;padding:3px 8px;border-radius:6px;font-family:monospace;font-weight:800">'+b.kode+'</span> <b>'+b.nama+'</b><br><span style="color:#16a34a">Laba: '+fmt(laba)+'</span> | Stok: '+((stok[b.kode]&&stok[b.kode].s)||0); var nt=document.getElementById('jNamaTampil'); nt.style.display='block'; document.getElementById('jNamaText').innerText=b.nama; document.getElementById('jKodeText').innerText=b.kode+' | Stok '+((stok[b.kode]&&stok[b.kode].s)||0)+' | '+fmtTgl(jTgl.value); }
 function updBeliTotal(){ var q=parseInt(bQty.value)||0; var h=parseInt(bHarga.value)||0; bTotal.value=fmt(q*h); }
 function initBeli(){ var now=new Date(); var tglStr=now.toISOString().slice(0,10).replace(/-/g,''); var max=0; beli.forEach(function(x){ var m=(x.no||'').match(/(\d+)$/); if(m){ var n=parseInt(m[1],10); if(n>max) max=n; } }); if(window._noLama){ bNo.value=window._noLama; } else { bNo.value='BELI-'+tglStr+'-'+(max+1).toString().padStart(4,'0'); } bTgl.value=now.toISOString().slice(0,10); if(!window._noLama){ bBarang.value=''; cartBeli=[]; renderCartBeli(); } rBeliHist(); }
 function renderCart(){ tbCart.innerHTML=''; var tot=0,laba=0; cart.forEach(function(k,i){ tot+=k.total; laba+=k.laba; tbCart.innerHTML+='<tr><td><span class="badge b-kode">'+k.kode+'</span></td><td>'+k.nama+'<br><small>'+fmt(k.hrg)+' x '+k.qty+'</small></td><td><span style="background:#eef2ff;padding:3px 8px;border-radius:10px;font-size:11px">'+(k.kategori||'Lainnya')+'</span></td><td>'+k.qty+'</td><td>'+fmt(k.total)+'</td><td><button onclick="cart.splice('+i+',1);renderCart();updPiutang()" style="border:none;color:#dc2626">✕</button></td></tr>'; }); cTot.innerText=fmt(tot); cLaba.innerText=fmt(laba); updPiutang(); }
 function updPiutang(){ var tot=cart.reduce(function(a,b){ return a+b.total; },0); var bayar=parseInt(jBayar.value)||0; var status=jStatusBayar.value||'LUNAS'; if(status=='LUNAS') bayar=tot; var sisa=Math.max(0,tot-bayar); var box=document.getElementById('jPiutangBox'); if(box) box.style.display=status=='LUNAS'?'none':'block'; var t=document.getElementById('jPiutangText'); if(t) t.innerText=fmt(sisa); }
-function rPiutang(){ var tb=document.getElementById('tbPiutang'); if(!tb) return; var q=(document.getElementById('piuCari')?document.getElementById('piuCari').value:'').toLowerCase(); tb.innerHTML=''; var totalPiu=0,jml=0; jual.forEach(function(j,i){ var sisa=parseInt(j.piutang)||0; var status=j.statusBayar||'LUNAS'; if(status=='LUNAS'||sisa<=0) return; if(q&&!((j.cust||'').toLowerCase().includes(q)||(j.no||'').toLowerCase().includes(q))) return; totalPiu+=sisa; jml++; tb.innerHTML+='<tr><td><input type="checkbox" class="pCheck" data-i="'+i+'"></td><td>'+fmtTgl(j.tgl)+'</td><td><b>'+j.no+'</b></td><td>'+j.cust+'</td><td>'+fmt(j.total)+'</td><td style="color:#16a34a;font-weight:700">'+fmt(j.dibayar||0)+'</td><td style="color:#dc2626;font-weight:800">'+fmt(sisa)+'</td><td>'+(j.tempo?fmtTgl(j.tempo):'-')+'</td><td><span style="background:#fef9c3;color:#a16207;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800">'+status+'</span></td><td style="display:flex;gap:6px"><button onclick="bayarPiutang('+i+')" style="border:none;background:#16a34a;color:#fff;padding:6px 12px;border-radius:7px;font-weight:800;font-size:11px">Bayar Lunas</button></td></tr>'; }); if(jml==0) tb.innerHTML="<tr><td colspan='10' style='text-align:center;color:#64748b;padding:20px'>✅ Tidak ada piutang, semua sudah LUNAS</td></tr>"; var el=document.getElementById('kPiutang'); if(el) el.innerText=fmt(totalPiu); }
+function rPiutang(){ var tb=document.getElementById('tbPiutang'); if(!tb) return; var q=(document.getElementById('piuCari')?document.getElementById('piuCari').value:'').toLowerCase(); tb.innerHTML=''; var totalPiu=0,jml=0; jual.forEach(function(j,i){ var sisa=parseInt(j.piutang)||0; var status=j.statusBayar||'LUNAS'; if(status=='LUNAS'||sisa<=0) return; if(q&&!((j.cust||'').toLowerCase().includes(q)||(j.no||'').toLowerCase().includes(q))) return; totalPiu+=sisa; jml++; tb.innerHTML+='<tr><td><input type="checkbox" class="pCheck" data-i="'+i+'"></td><td>'+fmtTgl(j.tgl)+'</td><td><b>'+j.no+'</b></td><td>'+j.cust+'</td><td>'+fmt(j.total)+'</td><td style="color:#16a34a;font-weight:700">'+fmt(j.dibayar||0)+'</td><td style="color:#dc2626;font-weight:800">'+fmt(sisa)+'</td><td>'+(j.tempo?fmtTgl(j.tempo):'-')+'</td><td><span style="background:#fef9c3;color:#a16207;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800">'+status+'</span></td><td style="display:flex;gap:6px"><button onclick="bayarPiutang('+i+')" style="border:none;background:#16a34a;color:#fff;padding:6px 12px;border-radius:7px;font-weight:800;font-size:11px">Bayar</button></td></tr>'; }); if(jml==0) tb.innerHTML="<tr><td colspan='10' style='text-align:center;color:#64748b;padding:20px'>✅ Tidak ada piutang, semua sudah LUNAS</td></tr>"; var el=document.getElementById('kPiutang'); if(el) el.innerText=fmt(totalPiu); }
+function rPembayaran(){
+  var tb=document.getElementById('tbPembayaran'); if(!tb) return;
+  var f=document.getElementById('fJenisBayar') ? document.getElementById('fJenisBayar').value : 'SEMUA';
+  var q=(document.getElementById('cariBayar') ? document.getElementById('cariBayar').value : '').toLowerCase();
+  tb.innerHTML='';
+  var totP=0, totH=0;
+  pembayaran.forEach(function(p){
+    if(f!=='SEMUA' && p.jenis!==f) return;
+    if(q && !(p.noRef.toLowerCase().includes(q)||p.nama.toLowerCase().includes(q))) return;
+    if(p.jenis==='PIUTANG') totP+=p.jumlah; else totH+=p.jumlah;
+    tb.innerHTML+='<tr><td>'+fmtTgl(p.tgl)+'</td><td><span class="badge">'+p.jenis+'</span></td><td>'+p.noRef+'</td><td>'+p.nama+'</td><td>'+fmt(p.jumlah)+'</td><td>'+fmt(p.sisa)+'</td><td>'+p.metode+'</td><td>'+(p.ket||'')+'</td></tr>';
+  });
+  var elP=document.getElementById('totBayarPiutang'); if(elP) elP.innerText=fmt(totP);
+  var elH=document.getElementById('totBayarHutang'); if(elH) elH.innerText=fmt(totH);
+}
 function rPiutangPage(){
   var tb=document.getElementById('tbPiutangPage'); if(!tb) return;
   var q=(document.getElementById('piuCariPage')?document.getElementById('piuCariPage').value:'').toLowerCase();
@@ -428,7 +502,7 @@ function rPiutangPage(){
     var sisa=parseInt(j.piutang)||0; if(sisa<=0) return;
     if(q&&!((j.cust||'').toLowerCase().includes(q)||(j.no||'').toLowerCase().includes(q))) return;
     totalP+=sisa; jml++;
-    tb.innerHTML+='<tr><td><input type="checkbox" class="ppCheck" data-i="'+i+'"></td><td>'+fmtTgl(j.tgl)+'</td><td><b>'+j.no+'</b></td><td>'+j.cust+'</td><td>'+fmt(j.total)+'</td><td style="color:#16a34a;font-weight:700">'+fmt(j.dibayar||0)+'</td><td style="color:#dc2626;font-weight:800">'+fmt(sisa)+'</td><td>'+(j.tempo?fmtTgl(j.tempo):'-')+'</td><td><span style="background:#fef9c3;color:#a16207;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800">'+(j.statusBayar||'BELUM BAYAR')+'</span></td><td><button onclick="bayarPiutang('+i+');rPiutangPage()" style="border:none;background:#16a34a;color:#fff;padding:6px 12px;border-radius:7px;font-weight:800;font-size:11px">Bayar Lunas</button></td></tr>';
+    tb.innerHTML+='<tr><td><input type="checkbox" class="ppCheck" data-i="'+i+'"></td><td>'+fmtTgl(j.tgl)+'</td><td><b>'+j.no+'</b></td><td>'+j.cust+'</td><td>'+fmt(j.total)+'</td><td style="color:#16a34a;font-weight:700">'+fmt(j.dibayar||0)+'</td><td style="color:#dc2626;font-weight:800">'+fmt(sisa)+'</td><td>'+(j.tempo?fmtTgl(j.tempo):'-')+'</td><td><span style="background:#fef9c3;color:#a16207;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800">'+(j.statusBayar||'BELUM BAYAR')+'</span></td><td><button onclick="bayarPiutang('+i+');rPiutangPage()" style="border:none;background:#16a34a;color:#fff;padding:6px 12px;border-radius:7px;font-weight:800;font-size:11px">Bayar</button></td></tr>';
   });
   if(jml==0) tb.innerHTML="<tr><td colspan='10' style='text-align:center;color:#64748b;padding:20px'>✅ Tidak ada piutang, semua sudah LUNAS</td></tr>";
   if(tbL&&!tbL.innerHTML) tbL.innerHTML="<tr><td colspan='5' style='text-align:center;color:#64748b'>Belum ada yang lunas</td></tr>";
@@ -442,14 +516,29 @@ function checkAllPiutangPage(v){ document.querySelectorAll('.ppCheck').forEach(f
 function bayarSemuaPiutangPage(){
   var checks=document.querySelectorAll('.ppCheck:checked');
   if(!checks.length) return alert('Centang dulu piutang yang mau dibayar');
-  if(!confirm('Bayar LUNAS '+checks.length+' piutang terpilih?')) return;
-  checks.forEach(function(ch){ var i=parseInt(ch.getAttribute('data-i')); if(jual[i]){ jual[i].dibayar=jual[i].total; jual[i].piutang=0; jual[i].statusBayar='LUNAS'; } });
-  save(); rPiutangPage(); rPiutang(); rJualHist(); rDash();
+  var metode=prompt('Metode bayar massal (CASH / TRANSFER / QRIS):','CASH')||'CASH';
+  if(!confirm('Bayar '+checks.length+' piutang terpilih?')) return;
+  checks.forEach(function(ch){ var i=parseInt(ch.getAttribute('data-i')); if(jual[i]){ var j=jual[i]; if(j.piutang>0){ pembayaran.unshift({tgl:new Date().toISOString().slice(0,10),jenis:'PIUTANG',noRef:j.no,nama:j.cust,jumlah:j.piutang,sisa:0,metode:metode.toUpperCase(),ket:'Bayar massal piutang '+j.no}); } j.dibayar=j.total; j.piutang=0; j.statusBayar='LUNAS'; if(j.invNo){ inv.forEach(function(x){ if(x.no==j.invNo) x.status='LUNAS'; }); } } });
+  save(); rPiutangPage(); rJualHist(); rInv(); rDash(); rPembayaran();
   alert('✅ '+checks.length+' piutang berhasil dilunasi!');
 }
 function checkAllPiutang(v){ document.querySelectorAll('.pCheck').forEach(function(c){ c.checked=v; }); }
-function bayarPiutang(i){ if(!jual[i]) return; var j=jual[i]; if(!confirm('Bayar LUNAS piutang '+j.no+' - '+fmt(j.piutang)+' dari '+j.cust+'?')) return; j.dibayar=j.total; j.piutang=0; j.statusBayar='LUNAS'; inv.forEach(function(x){ if(x.no==j.invNo||(x.cust==j.cust&&x.total==j.total)) x.status='LUNAS'; }); save(); rPiutangPage(); rJualHist(); rInv(); rDash(); alert('✅ Piutang '+j.no+' sudah LUNAS!'); }
-function bayarSemuaPiutang(){ var checks=document.querySelectorAll('.pCheck:checked'); if(!checks.length) return alert('Centang dulu piutang yang mau dibayar'); if(!confirm('Bayar LUNAS '+checks.length+' piutang terpilih?')) return; checks.forEach(function(ch){ var i=parseInt(ch.getAttribute('data-i')); if(jual[i]){ jual[i].dibayar=jual[i].total; jual[i].piutang=0; jual[i].statusBayar='LUNAS'; } }); save(); rPiutangPage(); rJualHist(); rDash(); alert('✅ '+checks.length+' piutang berhasil dilunasi!'); }
+function bayarPiutang(i){
+  if(!jual[i]) return;
+  var j=jual[i];
+  var nominal = parseInt(prompt('Bayar piutang '+j.no+' - '+j.cust+'\nSisa piutang: '+fmt(j.piutang)+'\n\nMasukkan jumlah yang dibayar:', j.piutang))||0;
+  if(nominal<=0) return;
+  if(nominal>j.piutang) nominal=j.piutang;
+  var metode = prompt('Metode bayar (CASH / TRANSFER / QRIS):','CASH')||'CASH';
+  j.dibayar=(j.dibayar||0)+nominal;
+  j.piutang=Math.max(0, j.total-j.dibayar);
+  j.statusBayar = j.piutang<=0 ? 'LUNAS' : ((j.dibayar||0)>0 ? 'DP' : 'BELUM LUNAS');
+  if(j.invNo){ inv.forEach(function(x){ if(x.no==j.invNo) x.status = j.piutang<=0 ? 'LUNAS' : 'BELUM BAYAR'; }); }  
+  pembayaran.unshift({tgl:new Date().toISOString().slice(0,10), jenis:'PIUTANG', noRef:j.no, nama:j.cust, jumlah:nominal, sisa:j.piutang, metode:metode.toUpperCase(), ket:'Bayar piutang '+j.no});
+  save(); rPiutangPage(); rJualHist(); rInv(); rDash(); rPembayaran();
+  alert('✅ Dibayar '+fmt(nominal)+'. Sisa piutang: '+fmt(j.piutang));
+}
+function bayarSemuaPiutang(){ var checks=document.querySelectorAll('.pCheck:checked'); if(!checks.length) return alert('Centang dulu piutang yang mau dibayar'); var metode=prompt('Metode bayar massal (CASH / TRANSFER / QRIS):','CASH')||'CASH'; if(!confirm('Bayar '+checks.length+' piutang terpilih?')) return; checks.forEach(function(ch){ var i=parseInt(ch.getAttribute('data-i')); if(jual[i]){ var j=jual[i]; if(j.piutang>0){ pembayaran.unshift({tgl:new Date().toISOString().slice(0,10),jenis:'PIUTANG',noRef:j.no,nama:j.cust,jumlah:j.piutang,sisa:0,metode:metode.toUpperCase(),ket:'Bayar massal piutang '+j.no}); } j.dibayar=j.total; j.piutang=0; j.statusBayar='LUNAS'; if(j.invNo){ inv.forEach(function(x){ if(x.no==j.invNo) x.status='LUNAS'; }); } } }); save(); rPiutangPage(); rJualHist(); rInv(); rDash(); rPembayaran(); alert('✅ '+checks.length+' piutang berhasil dilunasi!'); }
 function rJualHist(){
   var tb=document.getElementById('tbJualHist'); if(!tb) return;
   tb.innerHTML='';
@@ -465,7 +554,7 @@ var elJTotal=document.getElementById('jTotal'); if(elJTotal) elJTotal.textConten
 }
 function editJual(i){
   var j=jual[i]; if(!j) return;
-  window._noLama = (inv[i] && inv[i].no) || j.no.replace('JUAL','INV');
+  window._noLama = j.invNo || '';
   if(!confirm('Edit '+j.no+'? Stok akan dikembalikan dulu, lalu isi ulang dari keranjang. Lanjutkan?')) return;
   // 1. Kembalikan stok dulu
   j.items.forEach(function(k){ stok[k.kode]={s:((stok[k.kode]&&stok[k.kode].s)||0)+k.qty,nama:k.nama}; });
@@ -479,8 +568,8 @@ function editJual(i){
   renderCart(); updPiutang();
   // 3. Hapus riwayat lama, nanti tersimpan lagi saat klik Simpan
   jual.splice(i,1);
-if(inv[i]) inv.splice(i,1);
-if(sj[i]) sj.splice(i,1);
+var _invIdx = inv.findIndex(function(x){ return x.no===window._noLama; }); if(_invIdx>=0) inv.splice(_invIdx,1);
+var _sjIdx = sj.findIndex(function(x){ return x.invNo===window._noLama; }); if(_sjIdx>=0) sj.splice(_sjIdx,1);
   save(); rJualHist(); rDash(); rPiutangPage();
   window.scrollTo({top:0,behavior:'smooth'});
   alert('Sekarang edit di form Jual di atas, lalu klik Simpan Penjualan lagi.');
@@ -508,7 +597,7 @@ function editBeli(i){
   cartBeli=j.items.map(function(k){ return {kode:k.kode,nama:k.nama,qty:k.qty,hrg:k.hrg,total:k.total,satuan:k.satuan||'PCS'}; });
   renderCartBeli();
   // Hapus riwayat lama, nanti tersimpan lagi sebagai data baru saat klik Simpan
-  beli.splice(i,1);
+  var _kodeEditBeli = j.items.map(function(k){ return k.kode; }); beli.splice(i,1); _kodeEditBeli.forEach(function(kd){ hitungHargaRataRata(kd); });
   // Hapus juga Invoice Pembelian yang lama kalau ada
   if(typeof invBeli!=='undefined'){ var idx=invBeli.findIndex(function(x){ return x.noBeli==j.no; }); if(idx>=0){ invBeli.splice(idx,1); } }
   save(); rBeliHist(); if(typeof rInvBeli!=='function'){} else rInvBeli();
@@ -524,11 +613,11 @@ function cetakBeli(i){
   }
   var rows=r.items.map(function(k,idx2){ return '<tr><td class="tengah">'+(idx2+1)+'</td><td>'+k.kode+'</td><td>'+k.nama+'</td><td class="tengah">'+k.qty+'</td><td class="tengah">'+k.satuan+'</td><td class="kanan">'+fmt(k.hrg)+'</td><td class="kanan">'+fmt(k.total)+'</td></tr>'; }).join('');
   var w=window.open('','_blank');
-  w.document.write('<html><head><title>Invoice Pembelian '+r.no+'</title>'+cssCetak()+'</head><body><div class="kop"><div><h1>MEGA MOTOR</h1><p>Jln. Cibadak No.32, Rawa Badak Utara, Kec. Koja - Jakarta Utara</p></div><div style="text-align:right"><div style="font-size:20px;font-weight:800">INVOICE<br>PEMBELIAN</div><div style="font-size:12px;margin-top:6px"><b>'+r.no+'</b><br>'+tglIndo(r.tgl)+'<br><span class="badge '+(r.status=='LUNAS'?'lunas':'belum')+'">'+(r.status||'LUNAS')+'</span></div></div></div><div class="box-info"><b>Dari Supplier:</b> <b>'+r.supplier+'</b><br>No. Pembelian: '+r.no+'</div><table><tr><th>No</th><th>Kode</th><th>Nama Barang</th><th>Qty</th><th>Satuan</th><th>Harga Beli</th><th>Subtotal</th></tr>'+rows+'</table><div style="display:flex;justify-content:flex-end;margin-top:12px"><div style="width:300px"><div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid #111" class="total"><span>TOTAL BELI</span><span>'+fmt(r.total)+'</span></div></div></div><div style="margin-top:10px;background:#fef9c3;padding:10px;border-radius:8px;font-style:italic"><b>Terbilang:</b> '+terbilang(r.total)+'</div><div class="ttd"><div>Supplier<br><div class="garis">( Nama & Stempel )</div></div><div>Jakarta, '+tglIndo(new Date().toISOString().slice(0,10))+'<br>Diterima Oleh<br><div class="garis"><b>MEGA MOTOR</b></div></div></div></body></html>');
+  w.document.write('<html><head><title>Invoice Pembelian '+r.no+'</title>'+cssCetak()+'</head><body><div class="kop"><div><h1>MEGA MOTOR</h1><p>Jln. Cibadak No.32, Rawa Badak Utara, Kec. Koja - Jakarta Utara</p></div><div style="text-align:right"><div style="font-size:20px;font-weight:800">INVOICE<br>PEMBELIAN</div><div style="font-size:12px;margin-top:6px"><b>'+r.no+'</b><br>'+tglIndo(r.tgl)+'<br><span class="badge '+(r.status=='LUNAS'?'lunas':'belum')+'">'+(r.status||'LUNAS')+'</span></div></div></div><div class="box-info"><b>Dari Supplier:</b> <b>'+r.supplier+'</b><br>No. Pembelian: '+r.no+'</div><table><tr><th>No</th><th>Kode</th><th>Nama Barang</th><th>Qty</th><th>Satuan</th><th>Harga Beli</th><th>Subtotal</th></tr>'+rows+'</table><div style="display:flex;justify-content:flex-end;margin-top:12px"><div style="width:300px"><div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid #111" class="total"><span>TOTAL BELI</span><span>'+fmt(r.total)+'</span></div></div></div><div style="margin-top:10px;background:#fef9c3;padding:10px;border-radius:8px;font-style:italic"><b>Terbilang:</b> '+terbilang(r.total)+'</div><div class="ttd"><div>Supplier<br><div class="garis">( Nama & Stempel )</div></div><div>Diterima Oleh<br><div class="garis"><b>MEGA MOTOR</b></div></div></div></body></html>');
   w.document.close(); setTimeout(function(){ w.print(); },300);
 }
-function rInv(){ tbInv.innerHTML=''; var q=iCari.value.toLowerCase(); inv.forEach(function(r,i){ if(q&&!(r.no.toLowerCase().includes(q)||r.cust.toLowerCase().includes(q))) return; tbInv.innerHTML+='<tr><td><b>'+r.no+'</b></td><td>'+fmtTgl(r.tgl)+'</td><td>'+r.cust+'</td><td>'+fmt(r.total)+'</td><td><span class="badge '+(r.status=='LUNAS'?'b-ok':'b-warn')+'">'+r.status+'</span></td><td><button onclick="openPrintInv('+i+')" style="border:none;background:#e0f2fe;color:#0284c7;padding:6px 10px;border-radius:7px;font-weight:700">Cetak</button> <button onclick="hapusInv('+i+')" style="border:none;background:#fee2e2;color:#dc2626;padding:6px 8px;border-radius:7px">Hapus</button></td></tr>'; }); }
-function rSj(){ tbSj.innerHTML=''; var q=sjCari.value.toLowerCase(); sj.forEach(function(r,i){ if(q&&!(r.no.toLowerCase().includes(q)||r.invNo.toLowerCase().includes(q)||r.cust.toLowerCase().includes(q))) return; tbSj.innerHTML+='<tr><td><b>'+r.no+'</b></td><td>'+r.invNo+'</td><td>'+r.cust+'</td><td>'+fmtTgl(r.tgl)+'</td><td><button onclick="openPrintSj('+i+')" style="border:none;background:#f1f5f9;padding:6px 10px;border-radius:8px">Cetak</button> <button onclick="hapusSj('+i+')" style="border:none;background:#fee2e2;color:#dc2626;padding:6px 8px;border-radius:8px">Hapus</button></td></tr>'; }); }
+function rInv(){ tbInv.innerHTML=''; var q=iCari.value.toLowerCase(); inv.forEach(function(r,i){ if(q&&!(r.no.toLowerCase().includes(q)||r.cust.toLowerCase().includes(q))) return; tbInv.innerHTML+='<tr><td><b>'+r.no+'</b></td><td>'+fmtTgl(r.tgl)+'</td><td>'+r.cust+'</td><td>'+fmt(r.total)+'</td><td><span class="badge '+(r.status=='LUNAS'?'b-ok':'b-warn')+'">'+r.status+'</span></td><td><button onclick="openPrintInv('+i+')" style="border:none;background:#e0f2fe;color:#0284c7;padding:6px 10px;border-radius:7px;font-weight:700">Cetak</button> </td></tr>'; }); }
+function rSj(){ tbSj.innerHTML=''; var q=sjCari.value.toLowerCase(); sj.forEach(function(r,i){ if(q&&!(r.no.toLowerCase().includes(q)||r.invNo.toLowerCase().includes(q)||r.cust.toLowerCase().includes(q))) return; tbSj.innerHTML+='<tr><td><b>'+r.no+'</b></td><td>'+r.invNo+'</td><td>'+r.cust+'</td><td>'+fmtTgl(r.tgl)+'</td><td><button onclick="openPrintSj('+i+')" style="border:none;background:#e0f2fe;color:#0284c7;padding:6px 10px;border-radius:7px;font-weight:700">Cetak</button> </td></tr>'; }); }
 function rLap(){ if(!lStart.value) lStart.value=new Date(new Date().getFullYear(),new Date().getMonth(),1).toISOString().slice(0,10); if(!lEnd.value) lEnd.value=new Date().toISOString().slice(0,10); lPeriode.innerText='Periode '+fmtTgl(lStart.value)+' s/d '+fmtTgl(lEnd.value); document.getElementById('tglCetakLap').innerText=fmtTgl(new Date().toISOString().slice(0,10))+' '+new Date().toLocaleTimeString('id-ID'); var filt=jual.filter(function(j){ var d=new Date(j.tgl); return d>=new Date(lStart.value)&&d<=new Date(lEnd.value+'T23:59:59'); }); var om=filt.reduce(function(a,b){ return a+b.total; },0); var hpp=filt.reduce(function(a,b){ return a+b.hpp; },0); var kotor=om-hpp; var pengF=pengeluaran.filter(function(p){ var d=new Date(p.tgl); return d>=new Date(lStart.value)&&d<=new Date(lEnd.value+'T23:59:59'); }); var gaji=pengF.filter(function(p){ return (p.kategori||'').toLowerCase().includes('gaji'); }).reduce(function(a,b){ return a+(parseInt(b.nominal)||0); },0); var sewa=pengF.filter(function(p){ return (p.kategori||'').toLowerCase().includes('sewa'); }).reduce(function(a,b){ return a+(parseInt(b.nominal)||0); },0); var listrik=pengF.filter(function(p){ return (p.kategori||'').toLowerCase().includes('listrik'); }).reduce(function(a,b){ return a+(parseInt(b.nominal)||0); },0); var lain=pengF.reduce(function(a,b){ return a+(parseInt(b.nominal)||0); },0)-gaji-sewa-listrik;
 
 // --- HITUNG PENYUSUTAN PERIODE INI SAJA ---
@@ -567,10 +656,10 @@ function cetakLabaRugi(){
 function openM(){ renderKategori(); modal.classList.add('on'); mTitle.innerText='Tambah Barang Baru + Kode'; mKode.value=''; mNama.value=''; mBeli.value=''; mJualA.value=''; mJualB.value=''; mAwal.value=0; mSatuan.value='PCS'; mIsi.value=1; mIdx.value=''; genKode(); }
 function closeM(){ modal.classList.remove('on'); }
 function editM(i){ var b=master[i]; renderKategori(); modal.classList.add('on'); mTitle.innerText='Edit - '+b.kode+' - '+b.nama; mKode.value=b.kode; mNama.value=b.nama; var kEl=document.getElementById('mKategori'); if(kEl) kEl.value = b.kategori || 'Lainnya'; mBeli.value=b.beli; mJualA.value=b.jualA; mJualB.value=b.jualB; mAwal.value=(stok[b.kode]&&stok[b.kode].s)||0; mSatuan.value=b.satuan||'PCS'; mIsi.value=b.isi||1; mIdx.value=i; }
-function saveM(){ var kode=mKode.value.trim().toUpperCase(); var nm=mNama.value.trim().toUpperCase(); var beliH=parseInt(mBeli.value)||0; var ja=parseInt(mJualA.value)||0; var jb=parseInt(mJualB.value)||ja; var sa=parseInt(mAwal.value)||0; var satuan=mSatuan.value||'PCS'; var isi=parseInt(mIsi.value)||1; var kat=document.getElementById('mKategori') ? document.getElementById('mKategori').value : 'Lainnya'; if(!kode) return alert('Kode wajib!'); if(!nm) return alert('Nama wajib!'); var idx=mIdx.value; if(idx===''){ master.push({kode:kode,nama:nm,beli:beliH,jualA:ja,jualB:jb,satuan:satuan,isi:isi,kategori:kat}); }else{ var old=master[idx].kode; if(old!==kode){ var s=stok[old]; delete stok[old]; stok[kode]=s||{s:sa}; } master[idx]={kode:kode,nama:nm,beli:beliH,jualA:ja,jualB:jb,satuan:satuan,isi:isi,kategori:kat}; } stok[kode]={s:sa,nama:nm}; save(); closeM(); rStok(); rDash(); }
+function saveM(){ var kode=mKode.value.trim().toUpperCase(); var nm=mNama.value.trim().toUpperCase(); var beliH=parseInt(mBeli.value)||0; var ja=parseInt(mJualA.value)||0; var jb=parseInt(mJualB.value)||ja; var sa=parseInt(mAwal.value)||0; var satuan=mSatuan.value||'PCS'; var isi=parseInt(mIsi.value)||1; var kat=document.getElementById('mKategori') ? document.getElementById('mKategori').value : 'Lainnya'; if(!kode) return alert('Kode wajib!'); if(!nm) return alert('Nama wajib!'); var idx=mIdx.value; if(idx===''){ if(master.some(function(x){ return x.kode===kode; })) return alert('Kode '+kode+' sudah ada!'); } else { var old=master[idx].kode; var kodeBaru = (old!==kode); var stokLama = ((kodeBaru ? stok[old] : stok[kode])&&((kodeBaru ? stok[old] : stok[kode]).s))||0; if(sa!==stokLama){ if(!confirm('Ubah stok '+kode+' dari '+stokLama+' jadi '+sa+'?')) return; } } if(idx===''){ master.push({kode:kode,nama:nm,beli:beliH,jualA:ja,jualB:jb,satuan:satuan,isi:isi,kategori:kat}); stok[kode]={s:sa,nama:nm}; }else{ var old2=master[idx].kode; if(old2!==kode){ var s=stok[old2]; delete stok[old2]; stok[kode]=s||{s:sa,nama:nm}; } master[idx]={kode:kode,nama:nm,beli:beliH,jualA:ja,jualB:jb,satuan:satuan,isi:isi,kategori:kat}; stok[kode]={s:sa,nama:nm}; } save(); closeM(); rStok(); rDash(); }
 function delM(i){ if(!confirm('Hapus '+master[i].kode+'?')) return; delete stok[master[i].kode]; master.splice(i,1); save(); rStok(); rDash(); }
 function expStok(){ var csv='Kode,Nama,Kategori,Beli,JualA,JualB,JualC,Stok,Satuan,Isi\n'; master.forEach(function(b){ csv+=b.kode+',"'+b.nama+'","'+(b.kategori||'Lainnya')+'",'+b.beli+','+b.jualA+','+b.jualB+','+(b.jualC||0)+','+((stok[b.kode]&&stok[b.kode].s)||0)+','+b.satuan+','+(b.isi||1)+'\n'; }); var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='stok.csv'; a.click(); }
-function addCart(){ var b=findBarang(jBarang.value); if(!b) return alert('Barang tidak ada'); var qty=parseInt(jQty.value)||0; var hrg=parseInt(jHarga.value)||0; var cur=(stok[b.kode]&&stok[b.kode].s)||0; var sudah=0; for(var i=0;i<cart.length;i++){ if(cart[i].kode==b.kode) sudah+=parseInt(cart[i].qty||0); } if(sudah+qty>cur){ return alert('Stok '+b.kode+' tinggal '+cur+', sudah di keranjang '+sudah+'. Tidak bisa tambah '+qty+' pcs.'); } cart.push({kode:b.kode,nama:b.nama,kategori:b.kategori||'Lainnya',qty:qty,hrg:hrg,total:qty*hrg,modal:b.beli*qty,laba:qty*hrg-b.beli*qty,satuan:jSatuan.value}); renderCart(); jBarang.value=''; updH(); }
+function addCart(){ var b=findBarang(jBarang.value); if(!b) return alert('Barang tidak ada'); var qty=parseInt(jQty.value)||0; if(qty<=0) return alert('Qty harus lebih dari 0'); var hrg=parseInt(jHarga.value)||0; var cur=(stok[b.kode]&&stok[b.kode].s)||0; var sudah=0; for(var i=0;i<cart.length;i++){ if(cart[i].kode==b.kode) sudah+=parseInt(cart[i].qty||0); } if(sudah+qty>cur){ return alert('Stok '+b.kode+' tinggal '+cur+', sudah di keranjang '+sudah+'. Tidak bisa tambah '+qty+' pcs.'); } cart.push({kode:b.kode,nama:b.nama,kategori:b.kategori||'Lainnya',qty:qty,hrg:hrg,total:qty*hrg,modal:b.beli*qty,laba:qty*hrg-b.beli*qty,satuan:jSatuan.value}); renderCart(); jBarang.value=''; updH(); }
 function hapusJual(i){
   if(!jual[i]) return;
   var j=jual[i];
@@ -583,11 +672,7 @@ function hapusJual(i){
     if(invIdx>=0) sjNo=inv[invIdx].sjNo||'';
     sjIdx=sj.findIndex(function(x){ return x.invNo==invNo || (sjNo && x.no==sjNo); });
   }
-  // Kalau penjualan ini dibuat dari Buat Invoice+SJ tapi invNo tidak tersimpan, cari dengan patokan Cust + Total + Tgl yang sama
-  if(invIdx<0){
-    invIdx=inv.findIndex(function(x){ return x.cust==j.cust && x.total==j.total && x.tgl==j.tgl; });
-    if(invIdx>=0){ invNo=inv[invIdx].no; sjNo=inv[invIdx].sjNo||''; sjIdx=sj.findIndex(function(x){ return x.invNo==invNo || (sjNo && x.no==sjNo); }); }
-  }
+  // Kalau invNo kosong, berarti jual ini tidak punya Invoice. Jangan tebak pakai cust+total, itu bisa hapus Invoice orang lain.
   var pesan='Hapus '+j.no+'? Stok dikembalikan.';
   if(invIdx>=0) pesan+='\n\n+ Invoice '+inv[invIdx].no+' akan ikut terhapus.';
   if(sjIdx>=0) pesan+='\n+ Surat Jalan '+sj[sjIdx].no+' akan ikut terhapus.';
@@ -596,9 +681,7 @@ function hapusJual(i){
   // 1. Kembalikan stok
   j.items.forEach(function(k){ stok[k.kode]={s:((stok[k.kode]&&stok[k.kode].s)||0)+k.qty,nama:k.nama}; });
   // 2. Hapus penjualan
-  jual.splice(i,1);
-if(inv[i]) inv.splice(i,1);
-if(sj[i]) sj.splice(i,1);
+  jual.splice(i,1); pembayaran=pembayaran.filter(function(p){ return !(p.jenis==='PIUTANG' && p.noRef===j.no); }); window.pembayaran=pembayaran;
   // 3. Hapus Invoice yang nyambung
   if(invIdx>=0){ inv.splice(invIdx,1); }
   // 4. Hapus SJ yang nyambung - cari lagi setelah inv terhapus, karena index bisa berubah
@@ -609,7 +692,7 @@ if(sj[i]) sj.splice(i,1);
   save(); rDash(); rJualHist(); rInv(); rSj(); rPiutangPage(); rLap();
   alert('✅ '+j.no+' terhapus.\n'+(invIdx>=0?'Invoice '+invNo+' ikut terhapus.\n':'')+(sjIdx>=0?'Surat Jalan '+sjNo+' ikut terhapus.':''));
 }
-function saveJual(){ if(!cart.length) return alert('Kosong'); var cekStok={}; for(var i=0;i<cart.length;i++){ cekStok[cart[i].kode]=(cekStok[cart[i].kode]||0)+parseInt(cart[i].qty||0); } for(var kode in cekStok){ var sisa=parseInt((stok[kode]&&stok[kode].s)||0); if(cekStok[kode]>sisa){ return alert('Stok '+kode+' tidak cukup! Stok tinggal '+sisa+', mau dijual '+cekStok[kode]+' pcs.'); } } var tot=cart.reduce(function(a,b){ return a+b.total; },0); var statusBayar=document.getElementById('jStatusBayar').value||'LUNAS'; var dibayar=parseInt(document.getElementById('jBayar').value)||0; if(statusBayar=='LUNAS') dibayar=tot; var piutang=Math.max(0,tot-dibayar); var tempo=document.getElementById('jTempo').value||''; var rec={no:jNo.value,tgl:jTgl.value,cust:jCust.value||'Umum',alm:jAlm.value||'',telp:jTelp.value||'',total:tot,laba:cart.reduce(function(a,b){ return a+b.laba; },0),hpp:cart.reduce(function(a,b){ return a+b.modal; },0),items:cart.slice(),statusBayar:statusBayar,dibayar:dibayar,piutang:piutang,tempo:tempo}; cart.forEach(function(k){ stok[k.kode]={s:((stok[k.kode]&&stok[k.kode].s)||0)-k.qty,nama:k.nama}; }); jual.unshift(rec);window._noLama=''; save(); alert('Simpan '+rec.no+' - Piutang: '+fmt(piutang)); cart=[]; jCust.value=''; jAlm.value=''; jTelp.value=''; document.getElementById('jBayar').value=0; document.getElementById('jStatusBayar').value='LUNAS'; initJual(); rDash(); rPiutang(); }
+function saveJual(){ if(!cart.length) return alert('Kosong'); var cekStok={}; for(var i=0;i<cart.length;i++){ cekStok[cart[i].kode]=(cekStok[cart[i].kode]||0)+parseInt(cart[i].qty||0); } for(var kode in cekStok){ var sisa=parseInt((stok[kode]&&stok[kode].s)||0); if(cekStok[kode]>sisa){ return alert('Stok '+kode+' tidak cukup! Stok tinggal '+sisa+', mau dijual '+cekStok[kode]+' pcs.'); } } var tot=cart.reduce(function(a,b){ return a+b.total; },0); var statusBayar=document.getElementById('jStatusBayar').value||'LUNAS'; var dibayar=parseInt(document.getElementById('jBayar').value)||0; if(statusBayar=='LUNAS') dibayar=tot; var piutang=Math.max(0,tot-dibayar); var tempo=document.getElementById('jTempo').value||''; var rec={no:jNo.value,tgl:jTgl.value,cust:jCust.value||'Umum',alm:jAlm.value||'',telp:jTelp.value||'',total:tot,laba:cart.reduce(function(a,b){ return a+b.laba; },0),hpp:cart.reduce(function(a,b){ return a+b.modal; },0),items:cart.slice(),statusBayar:statusBayar,dibayar:dibayar,piutang:piutang,tempo:tempo,invNo:''}; cart.forEach(function(k){ stok[k.kode]={s:((stok[k.kode]&&stok[k.kode].s)||0)-k.qty,nama:k.nama}; }); jual.unshift(rec);window._noLama=''; save(); alert('Simpan '+rec.no+' - Piutang: '+fmt(piutang)); cart=[]; jCust.value=''; jAlm.value=''; jTelp.value=''; document.getElementById('jBayar').value=0; document.getElementById('jStatusBayar').value='LUNAS'; initJual(); rDash(); rPiutang(); }
 function nomorBaru(prefix, arr){
   var max = 0;
   for(var i = 0; i < arr.length; i++){
@@ -671,9 +754,24 @@ function bukaPrint(judul, isi, header){
   w.document.close();
 }
 function buatInvDariCart(){ if(!cart.length) return alert('Kosong'); var tot=cart.reduce(function(a,b){ return a+b.total; },0); var hpp=cart.reduce(function(a,b){ return a+b.modal; },0); var statusBayar=document.getElementById('jStatusBayar').value||'LUNAS'; var dibayar=parseInt(document.getElementById('jBayar').value)||0; if(statusBayar=='LUNAS') dibayar=tot; var piutang=Math.max(0,tot-dibayar); var tempo=document.getElementById('jTempo').value||''; var invNo=window._noLama || nomorBaru('INV',inv); var sjNo=window._noLama ? window._noLama.replace('INV','SJ') : nomorBaru('SJ',sj); var recJ={no:jNo.value,tgl:jTgl.value,cust:jCust.value||'Umum',alm:jAlm.value||'',telp:jTelp.value||'',total:tot,laba:cart.reduce(function(a,b){ return a+b.laba; },0),hpp:hpp,items:cart.slice(),statusBayar:statusBayar,dibayar:dibayar,piutang:piutang,tempo:tempo,invNo:invNo}; cart.forEach(function(k){ stok[k.kode]={s:((stok[k.kode]&&stok[k.kode].s)||0)-k.qty,nama:k.nama}; }); jual.unshift(recJ); inv.unshift({no:invNo,tgl:jTgl.value,cust:recJ.cust,alm:recJ.alm,telp:recJ.telp,sjNo:sjNo,total:tot,status:statusBayar=='LUNAS'?'LUNAS':'BELUM BAYAR',dibayar:dibayar,piutang:piutang,tempo:tempo,items:cart.slice()}); sj.unshift({no:sjNo,tgl:jTgl.value,invNo:invNo,cust:recJ.cust,alm:recJ.alm,items:cart.slice()}); window._noLama=''; save(); cart=[]; renderCart(); document.getElementById('jBayar').value=0; document.getElementById('jStatusBayar').value='LUNAS'; alert('Invoice '+invNo+' & SJ '+sjNo+' - Piutang: '+fmt(piutang)); go('inv'); openPrintInv(0); }
-function addCartBeli(){ var b=findBarang(bBarang.value); if(!b) return alert('Barang tidak ada'); var qty=parseInt(bQty.value)||0; var hrg=parseInt(bHarga.value)||0; cartBeli.push({kode:b.kode,nama:b.nama,kategori:b.kategori||'Lainnya',qty:qty,hrg:hrg,total:qty*hrg,satuan:b.satuan||'PCS'}); renderCartBeli(); bBarang.value=''; bQty.value=1; }
-function saveBeli(){ if(!cartBeli.length) return alert('Kosong'); var tot=cartBeli.reduce(function(a,b){ return a+b.total; },0); var stBeli=document.getElementById('bStatus').value||'LUNAS'; var noBeli=window._noLama || bNo.value; var rec={no:noBeli,tgl:bTgl.value,supplier:bSupplier.value||'-',total:tot,status:stBeli,items:cartBeli.slice()}; cartBeli.forEach(function(k){ var m=master.find(function(x){ return x.kode==k.kode; }); if(m) m.beli=k.hrg; stok[k.kode]={s:((stok[k.kode]&&stok[k.kode].s)||0)+k.qty,nama:k.nama}; }); beli.unshift(rec); window._noLama=''; save(); alert('Pembelian '+rec.no+' tersimpan - stok bertambah - '+(stBeli=='LUNAS'?'LUNAS':'MASUK HUTANG')); cartBeli=[]; bSupplier.value=''; initBeli(); rDash(); rHutang(); }
-function hapusBeli(i){ if(!confirm('Hapus '+beli[i].no+'? Stok akan dikurangi kembali.')) return; var j=beli[i]; j.items.forEach(function(k){ stok[k.kode]={s:Math.max(0,((stok[k.kode]&&stok[k.kode].s)||0)-k.qty),nama:k.nama}; }); beli.splice(i,1); save(); rDash(); rBeliHist(); rHutang(); }
+function addCartBeli(){ var b=findBarang(bBarang.value); if(!b) return alert('Barang tidak ada'); var qty=parseInt(bQty.value)||0; if(qty<=0) return alert('Qty harus lebih dari 0'); var hrg=parseInt(bHarga.value)||0; cartBeli.push({kode:b.kode,nama:b.nama,kategori:b.kategori||'Lainnya',qty:qty,hrg:hrg,total:qty*hrg,satuan:b.satuan||'PCS'}); renderCartBeli(); bBarang.value=''; bQty.value=1; }
+function hitungHargaRataRata(kode){
+  var m = master.find(function(x){ return x.kode==kode; });
+  if(!m) return;
+  var totQty = 0, totNilai = 0;
+  beli.forEach(function(b){
+    (b.items||[]).forEach(function(it){
+      if(it.kode==kode){
+        totQty += (parseInt(it.qty)||0);
+        totNilai += (parseInt(it.qty)||0) * (parseInt(it.hrg)||0);
+      }
+    });
+  });
+  if(totQty>0) m.beli = Math.round(totNilai / totQty);
+}
+
+function saveBeli(){ if(!cartBeli.length) return alert('Kosong'); var tot=cartBeli.reduce(function(a,b){ return a+b.total; },0); var stBeli=document.getElementById('bStatus').value||'LUNAS'; var noBeli=window._noLama || bNo.value; var rec={no:noBeli,tgl:bTgl.value,supplier:bSupplier.value||'-',total:tot,status:stBeli,dibayar:0,piutang:tot,items:cartBeli.slice()}; cartBeli.forEach(function(k){ stok[k.kode]={s:((stok[k.kode]&&stok[k.kode].s)||0)+k.qty,nama:k.nama}; }); beli.unshift(rec); window._noLama=''; cartBeli.forEach(function(k){ hitungHargaRataRata(k.kode); }); save(); alert('Pembelian '+rec.no+' tersimpan - stok bertambah - '+(stBeli=='LUNAS'?'LUNAS':'MASUK HUTANG')); cartBeli=[]; bSupplier.value=''; initBeli(); rDash(); rHutang(); }
+function hapusBeli(i){ if(!confirm('Hapus '+beli[i].no+'? Stok akan dikurangi kembali.')) return; var j=beli[i]; j.items.forEach(function(k){ stok[k.kode]={s:Math.max(0,((stok[k.kode]&&stok[k.kode].s)||0)-k.qty),nama:k.nama}; }); var _kodeHapus = j.items.map(function(k){ return k.kode; }); beli.splice(i,1); pembayaran=pembayaran.filter(function(p){ return !(p.jenis==='HUTANG' && p.noRef===j.no); }); window.pembayaran=pembayaran; _kodeHapus.forEach(function(kd){ hitungHargaRataRata(kd); }); save(); rDash(); rBeliHist(); rHutang(); }
 function hapusInv(i){ if(!confirm('Hapus '+inv[i].no+'?')) return; inv.splice(i,1); save(); rInv(); }
 function hapusSemuaInv(){ if(!confirm('Hapus semua Invoice?')) return; inv=[]; save(); rInv(); }
 function terbilang(n){ n=parseInt(n)||0; if(n==0) return 'Nol Rupiah'; var a=['','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh','Sebelas']; function t(x){ if(x<12) return a[x]; if(x<20) return t(x-10)+' Belas'; if(x<100) return t(Math.floor(x/10))+' Puluh '+t(x%10); if(x<200) return 'Seratus '+t(x-100); if(x<1000) return t(Math.floor(x/100))+' Ratus '+t(x%100); if(x<2000) return 'Seribu '+t(x-1000); if(x<1000000) return t(Math.floor(x/1000))+' Ribu '+t(x%1000); if(x<1000000000) return t(Math.floor(x/1000000))+' Juta '+t(x%1000000); return t(Math.floor(x/1000000000))+' Miliar '+t(x%1000000000); } return t(n).replace(/\s+/g,' ').trim()+' Rupiah'; }
@@ -683,7 +781,7 @@ function openPrintInv(i){
   var r=inv[i];
   var rows=r.items.map(function(k,idx){ return '<tr><td class="tengah">'+(idx+1)+'</td><td>'+k.kode+'</td><td>'+k.nama+'</td><td class="tengah">'+k.qty+'</td><td class="tengah">'+k.satuan+'</td><td class="kanan">'+fmt(k.hrg)+'</td><td class="kanan">'+fmt(k.total)+'</td></tr>'; }).join('');
   var w=window.open('','_blank');
-  w.document.write('<html><head><title>Invoice '+r.no+'</title>'+cssCetak()+'</head><body><div class="kop"><div><h1>MEGA MOTOR</h1><p>Jln. Cibadak No.32, Rawa Badak Utara, Kec. Koja - Jakarta Utara</p><p>HP / WA: 0813-8954-5303 &nbsp;|&nbsp; Toko Sparepart Motor</p></div><div style="text-align:right"><div style="font-size:20px;font-weight:800;letter-spacing:2px">INVOICE</div><div style="font-size:12px;margin-top:6px"><b>'+r.no+'</b><br>'+tglIndo(r.tgl)+'<br><span class="badge '+(r.status=='LUNAS'?'lunas':'belum')+'">'+r.status+'</span></div></div></div><div class="box-info"><b>Kepada Yth:</b><br><b style="font-size:14px">'+r.cust+'</b><br>'+(r.alm||'-')+'<br>'+(r.telp||'')+'</div><table><tr><th>No</th><th>Kode</th><th>Nama Barang</th><th>Qty</th><th>Satuan</th><th>Harga</th><th>Subtotal</th></tr>'+rows+'</table><div style="display:flex;justify-content:flex-end;margin-top:12px"><div style="width:300px"><div style="display:flex;justify-content:space-between;padding:6px 0"><span>Subtotal</span><span>'+fmt(r.total)+'</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid #111" class="total"><span>TOTAL</span><span>'+fmt(r.total)+'</span></div></div></div><div style="margin-top:10px;background:#fef9c3;padding:10px;border-radius:8px;font-style:italic"><b>Terbilang:</b> '+terbilang(r.total)+'</div><div style="margin-top:10px;font-size:11px;color:#555">Catatan: Barang yang sudah dibeli tidak dapat dikembalikan kecuali ada kerusakan pabrik. Pembayaran dianggap lunas setelah dana diterima. Terima kasih atas kepercayaan Anda.</div><div class="ttd"><div><br>Penerima<br><div class="garis"><b>'+r.cust+'</b></div></div><div>Jakarta, '+tglIndo(new Date().toISOString().slice(0,10))+'<br>Hormat Kami<br><div class="garis"><b>MEGA MOTOR</b></div></div></div><div class="footer">Dicetak: '+new Date().toLocaleString('id-ID')+' | MEGA MOTOR</div></body></html>');
+  w.document.write('<html><head><title>Invoice '+r.no+'</title>'+cssCetak()+'</head><body><div class="kop"><div><h1>MEGA MOTOR</h1><p>Jln. Cibadak No.32, Rawa Badak Utara, Kec. Koja - Jakarta Utara</p><p>HP / WA: 0813-8954-5303 &nbsp;|&nbsp; Toko Sparepart Motor</p></div><div style="text-align:right"><div style="font-size:20px;font-weight:800;letter-spacing:2px">INVOICE</div><div style="font-size:12px;margin-top:6px"><b>'+r.no+'</b><br>'+tglIndo(r.tgl)+'<br></div></div></div><div class="box-info"><b>Kepada Yth:</b><br><b style="font-size:14px">'+r.cust+'</b><br>'+(r.alm||'-')+'<br>'+(r.telp||'')+'</div><table><tr><th>No</th><th>Kode</th><th>Nama Barang</th><th>Qty</th><th>Satuan</th><th>Harga</th><th>Subtotal</th></tr>'+rows+'</table><div style="display:flex;justify-content:flex-end;margin-top:12px"><div style="width:300px"><div style="display:flex;justify-content:space-between;padding:6px 0"><span>Subtotal</span><span>'+fmt(r.total)+'</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid #111" class="total"><span>TOTAL</span><span>'+fmt(r.total)+'</span></div></div></div><div style="margin-top:10px;background:#fef9c3;padding:10px;border-radius:8px;font-style:italic"><b>Terbilang:</b> '+terbilang(r.total)+'</div><div style="margin-top:10px;font-size:11px;color:#555">Catatan: Barang yang sudah dibeli tidak dapat dikembalikan kecuali ada kerusakan pabrik. Pembayaran dianggap lunas setelah dana diterima. Terima kasih atas kepercayaan Anda.</div><div class="ttd"><div><br>Penerima<br><div class="garis"><b>'+r.cust+'</b></div></div><div><br>Hormat Kami<br><div class="garis"><b>MEGA MOTOR</b></div></div></div></body></html>');
   w.document.close(); setTimeout(function(){ w.print(); },300);
 }
 function hapusSj(i){ if(!confirm('Hapus '+sj[i].no+'?')) return; sj.splice(i,1); save(); rSj(); }
@@ -692,21 +790,35 @@ function openPrintSj(i){
   var r=sj[i];
   var rows=r.items.map(function(k,idx){ return '<tr><td class="tengah">'+(idx+1)+'</td><td>'+k.kode+'</td><td>'+k.nama+'</td><td class="tengah">'+k.qty+'</td><td class="tengah">'+k.satuan+'</td><td class="tengah">☐</td><td></td></tr>'; }).join('');
   var w=window.open('','_blank');
-  w.document.write('<html><head><title>SJ '+r.no+'</title>'+cssCetak()+'</head><body><div class="kop"><div><h1>MEGA MOTOR</h1><p>Jln. Cibadak No.32, Rawa Badak Utara, Kec. Koja - Jakarta Utara</p></div><div style="text-align:right"><div style="font-size:20px;font-weight:800;letter-spacing:2px">SURAT JALAN</div><div style="font-size:12px;margin-top:6px"><b>'+r.no+'</b><br>No. Invoice: '+r.invNo+'<br>'+tglIndo(r.tgl)+'</div></div></div><div class="box-info"><b>Kepada:</b> <b>'+r.cust+'</b> &nbsp;|&nbsp; Alamat: '+(r.alm||'-')+'</div><table><tr><th>No</th><th>Kode</th><th>Nama Barang</th><th>Qty</th><th>Satuan</th><th>Cek</th><th>Keterangan</th></tr>'+rows+'</table><div style="margin-top:10px;font-size:11px">Harap periksa barang sebelum tanda tangan. Komplain setelah tanda tangan tidak dilayani.</div><div class="ttd"><div>Dibuat Oleh<br><div class="garis"><b>Gudang</b></div></div><div>Sopir / Pengirim<br><div class="garis">( Nama Jelas )</div></div><div>Diterima Oleh<br><div class="garis"><b>'+r.cust+'</b></div></div></div><div class="footer">Dicetak: '+new Date().toLocaleString('id-ID')+' | MEGA MOTOR</div></body></html>');
+  w.document.write('<html><head><title>SJ '+r.no+'</title>'+cssCetak()+'</head><body><div class="kop"><div><h1>MEGA MOTOR</h1><p>Jln. Cibadak No.32, Rawa Badak Utara, Kec. Koja - Jakarta Utara</p></div><div style="text-align:right"><div style="font-size:20px;font-weight:800;letter-spacing:2px">SURAT JALAN</div><div style="font-size:12px;margin-top:6px"><b>'+r.no+'</b><br>No. Invoice: '+r.invNo+'<br>'+tglIndo(r.tgl)+'</div></div></div><div class="box-info"><b>Kepada:</b> <b>'+r.cust+'</b> &nbsp;|&nbsp; Alamat: '+(r.alm||'-')+'</div><table><tr><th>No</th><th>Kode</th><th>Nama Barang</th><th>Qty</th><th>Satuan</th><th>Cek</th><th>Keterangan</th></tr>'+rows+'</table><div style="margin-top:10px;font-size:11px">Harap periksa barang sebelum tanda tangan. Komplain setelah tanda tangan tidak dilayani.</div><div class="ttd"><div>Dibuat Oleh<br><div class="garis"><b></b></div></div><div>Sopir / Pengirim<br><div class="garis"></div></div><div>Diterima Oleh<br><div class="garis"><b>'+r.cust+'</b></div></div></div></div></body></html>');
   w.document.close(); setTimeout(function(){ w.print(); },300);
 }
 function simpanPengeluaran(){ var tgl=document.getElementById('pTgl').value||new Date().toISOString().slice(0,10); var kat=document.getElementById('pKategori')?document.getElementById('pKategori').value:'Lain'; var nom=parseInt(document.getElementById('pNominal').value)||0; var ket=document.getElementById('pKet')?document.getElementById('pKet').value:''; if(!nom) return alert('Isi nominal dulu'); pengeluaran.push({tgl:tgl,kategori:kat,nominal:nom,keterangan:ket}); peng=pengeluaran; save(); if(typeof persistLocal==='function') persistLocal(); rPeng(); rDash(); if(document.getElementById('pNominal')) document.getElementById('pNominal').value=''; if(document.getElementById('pKet')) document.getElementById('pKet').value=''; alert('Pengeluaran tersimpan'); }
 function hapusSemuaPengeluaranPermanen(){ if(!confirm('Hapus SEMUA pengeluaran permanen di semua HP?')) return; pengeluaran=[]; peng=[]; window.pengeluaran=[]; window.peng=[]; save(); if(typeof persistLocal==='function') persistLocal(); if(typeof rPeng==='function') rPeng(); if(typeof rDash==='function') rDash(); alert('Pengeluaran sudah dihapus permanen. Tutup semua tab di HP/laptop lain, tunggu 10 detik, baru buka lagi.'); }
-window.aset = JSON.parse(localStorage.getItem('mega_aset')||'[]'); var aset = window.aset;
-function simpanAsset(){ let nama=aNama.value.trim(); let harga=parseInt(aHarga.value)||0; let umur=parseInt(aUmur.value)||0; let sisa=parseInt(aSisa.value)||0; if(!nama) return alert('Nama aset wajib!'); if(!harga) return alert('Harga wajib!'); if(!umur) return alert('Umur (bulan) wajib! Cth: Kendaraan 60, Molding 48'); aset.unshift({nama,kategori:aKategori.value,tgl:aTgl.value||new Date().toISOString().slice(0,10),harga,umur,sisa,ket:aKet.value}); window.aset = aset; window.aset = aset; localStorage.setItem('mega_aset',JSON.stringify(aset)); if(typeof save==='function') save(); rAsset(); aNama.value=''; aHarga.value=''; aUmur.value=''; aSisa.value=''; aKet.value=''; alert('Aset tersimpan: '+nama); }
-function hitungAset(a){ let susut = (a.harga-(a.sisa||0))/a.umur; let beli=new Date(a.tgl); let now=new Date(); let pakai=(now.getFullYear()-beli.getFullYear())*12 + (now.getMonth()-beli.getMonth()); if(pakai<0) pakai=0; if(a.umur>0 && pakai>a.umur) pakai=a.umur; let akum = Math.round(susut*pakai); let buku = Math.round(a.harga - akum); if(buku<(a.sisa||0)) buku=a.sisa||0; return {susut, pakai, akum, buku}; }
+window.aset = JSON.parse(localStorage.getItem('gudang_aset')||'[]'); var aset = window.aset;
+function simpanAsset(){ let nama=aNama.value.trim(); let harga=parseInt(aHarga.value)||0; let umur=parseInt(aUmur.value)||0; let sisa=parseInt(aSisa.value)||0; if(!nama) return alert('Nama aset wajib!'); if(!harga) return alert('Harga wajib!'); if(!umur) return alert('Umur (bulan) wajib! Cth: Kendaraan 60, Molding 48'); aset.unshift({nama,kategori:aKategori.value,tgl:aTgl.value||new Date().toISOString().slice(0,10),harga,umur,sisa,ket:aKet.value}); window.aset = aset; window.aset = aset; localStorage.setItem('gudang_aset',JSON.stringify(aset)); if(typeof save==='function') save(); rAsset(); aNama.value=''; aHarga.value=''; aUmur.value=''; aSisa.value=''; aKet.value=''; alert('Aset tersimpan: '+nama); }
+function hitungAset(a){ if(!a.umur || !a.harga) return {susut:0, pakai:0, akum:0, buku:Number(a.harga)||0}; let susut = (a.harga-(a.sisa||0))/a.umur; let beli=new Date(a.tgl); let now=new Date(); let pakai=(now.getFullYear()-beli.getFullYear())*12 + (now.getMonth()-beli.getMonth()) + 1; if(pakai<0) pakai=0; if(pakai>a.umur) pakai=a.umur; let akum = Math.round(susut*pakai); let buku = Math.round(a.harga - akum); if(buku<(a.sisa||0)) buku=a.sisa||0; return {susut, pakai, akum, buku}; }
 function rAsset(){ let tot=0,bukuTot=0,susutTot=0; let tb=document.getElementById('tbAsset'); if(!tb) return; tb.innerHTML=''; aset.forEach((a,i)=>{ let h=hitungAset(a); tot+=a.harga; bukuTot+=h.buku; susutTot+=h.susut; tb.innerHTML+=`<tr><td><b>${a.nama}</b><br><small>${a.ket||''} | Umur ${a.umur||0} bln | Sisa Rp ${(a.sisa||0).toLocaleString('id-ID')}</small></td><td>${a.kategori}</td><td>${a.tgl}</td><td><b>Rp ${a.harga.toLocaleString('id-ID')}</b></td><td>Rp ${Math.round(h.susut).toLocaleString('id-ID')}<br><small>${h.pakai} bln terpakai</small></td><td><b>Rp ${Math.round(h.buku).toLocaleString('id-ID')}</b></td><td><button onclick="hapusAsset(${i})" style="background:#fee2e2;border:none;padding:4px 8px;border-radius:6px;color:#dc2626">Hapus</button></td></tr>`; }); if(!aset.length) tb.innerHTML=`<tr><td colspan='7' style='text-align:center;color:#64748b'>Belum ada aset</td></tr>`; document.getElementById('aTotal').innerText='Total Aset: Rp '+tot.toLocaleString('id-ID'); document.getElementById('aBuku').innerText='Nilai Buku: Rp '+Math.round(bukuTot).toLocaleString('id-ID'); document.getElementById('aSusut').innerText='Susut / Bln: Rp '+Math.round(susutTot).toLocaleString('id-ID'); }
-function hapusAsset(i){ if(!confirm('Hapus '+aset[i].nama+'?')) return; aset.splice(i,1); localStorage.setItem('mega_aset',JSON.stringify(aset)); if(typeof save==='function') save(); rAsset(); }
+function hapusAsset(i){ if(!confirm('Hapus '+aset[i].nama+'?')) return; aset.splice(i,1); localStorage.setItem('gudang_aset',JSON.stringify(aset)); if(typeof save==='function') save(); rAsset(); }
 function rPeng(){ var tb=document.getElementById('tbPeng'); if(!tb) return; tb.innerHTML=''; var total=0; pengeluaran.forEach(function(r,i){ var bersih=String(r.nominal).replace(/[^0-9]/g,''); total+=Number(bersih)||0; tb.innerHTML+='<tr><td>'+fmtTgl(r.tgl)+'</td><td><span style="background:#fef9c3;padding:3px 8px;border-radius:10px;font-size:11px">'+r.kategori+'</span></td><td>'+(r.ket||'')+'</td><td style="color:#dc2626;font-weight:700">'+fmt(Number(bersih||0))+'</td><td><button onclick="hapusPeng('+i+')" style="border:none;background:#fee2e2;color:#dc2626;padding:4px 10px;border-radius:6px">Hapus</button></td></tr>'; }); document.getElementById('pTotal').innerText='Total: '+fmt(total); }
 function hapusPeng(i){ if(!confirm('Hapus pengeluaran ini?')) return; pengeluaran.splice(i,1); peng=pengeluaran; save(); rPeng(); rDash(); rLap(); rNeraca(); }
-function rHutang(){ var tb=document.getElementById('tbHutang'); if(!tb) return; var q=(document.getElementById('hCari').value||'').toLowerCase(); tb.innerHTML=''; var totalHutang=0,jmlHutang=0,totalLunasBulan=0; var bulanIni=new Date().getMonth(); beli.forEach(function(r,i){ if(r.status==='LUNAS'){ if(new Date(r.tgl).getMonth()===bulanIni) totalLunasBulan+=r.total; return; } if(q&&!(r.no.toLowerCase().includes(q)||(r.supplier||'').toLowerCase().includes(q))) return; totalHutang+=r.total; jmlHutang++; tb.innerHTML+='<tr><td><input type="checkbox" class="hCheck" data-i="'+i+'"></td><td>'+fmtTgl(r.tgl)+'</td><td><b>'+r.no+'</b></td><td>'+r.supplier+'</td><td style="color:#dc2626;font-weight:800">'+fmt(r.total)+'</td><td><span style="background:#fef9c3;color:#a16207;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800">BELUM BAYAR</span></td><td style="display:flex;gap:6px"><button onclick="bayarHutang('+i+')" style="border:none;background:#16a34a;color:#fff;padding:6px 12px;border-radius:7px;font-weight:800;font-size:11px">Bayar Lunas</button></td></tr>'; }); if(jmlHutang===0) tb.innerHTML="<tr><td colspan='7' style='text-align:center;color:#64748b;padding:20px'>✅ Tidak ada hutang, semua sudah LUNAS</td></tr>"; document.getElementById('kHutang').innerText=fmt(totalHutang); document.getElementById('kHutangJml').innerText=jmlHutang+' transaksi belum bayar'; document.getElementById('kHutangLunas').innerText=fmt(totalLunasBulan); document.getElementById('kHutangHari').innerText=jmlHutang; }
-function bayarHutang(i){ if(!beli[i]) return; var p=beli[i]; if(!confirm('Bayar LUNAS hutang '+p.no+' - '+fmt(p.total)+' ke '+p.supplier+'?')) return; p.status='LUNAS'; save(); rHutang(); rBeliHist(); rDash(); alert('✅ Hutang '+p.no+' sudah LUNAS!'); }
-function bayarSemuaHutang(){ var checks=document.querySelectorAll('.hCheck:checked'); if(!checks.length) return alert('Pilih hutang yang mau dibayar dulu'); if(!confirm('Bayar LUNAS '+checks.length+' hutang terpilih?')) return; checks.forEach(function(ch){ var i=parseInt(ch.getAttribute('data-i')); if(beli[i]) beli[i].status='LUNAS'; }); save(); rHutang(); rBeliHist(); alert('✅ '+checks.length+' hutang berhasil dilunasi!'); }
+function rHutang(){ var tb=document.getElementById('tbHutang'); if(!tb) return; var q=(document.getElementById('hCari').value||'').toLowerCase(); tb.innerHTML=''; var totalHutang=0,jmlHutang=0,totalLunasBulan=0; var bulanIni=new Date().getMonth(); var tbL=document.getElementById('tbHutangLunas'); if(tbL) tbL.innerHTML=''; beli.forEach(function(r,i){ if(r.status==='LUNAS'){ if(new Date(r.tgl).getMonth()===bulanIni) totalLunasBulan+=r.total; if(tbL) tbL.innerHTML+='<tr><td>'+fmtTgl(r.tgl)+'</td><td><b>'+r.no+'</b></td><td>'+r.supplier+'</td><td>'+fmt(r.total)+'</td><td><span style="background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800">LUNAS</span></td></tr>'; return; } if(q&&!(r.no.toLowerCase().includes(q)||(r.supplier||'').toLowerCase().includes(q))) return; totalHutang+=(r.piutang!=null?r.piutang:(r.status==='LUNAS'?0:r.total)); jmlHutang++; tb.innerHTML+='<tr><td><input type="checkbox" class="hCheck" data-i="'+i+'"></td><td>'+fmtTgl(r.tgl)+'</td><td><b>'+r.no+'</b></td><td>'+r.supplier+'</td><td style="color:#dc2626;font-weight:800">'+fmt(r.total)+'</td><td><span style="background:#fef9c3;color:#a16207;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800">BELUM BAYAR</span></td><td style="display:flex;gap:6px"><button onclick="bayarHutang('+i+')" style="border:none;background:#16a34a;color:#fff;padding:6px 12px;border-radius:7px;font-weight:800;font-size:11px">Bayar</button></td></tr>'; }); if(jmlHutang===0) tb.innerHTML="<tr><td colspan='7' style='text-align:center;color:#64748b;padding:20px'>✅ Tidak ada hutang, semua sudah LUNAS</td></tr>"; document.getElementById('kHutang').innerText=fmt(totalHutang); document.getElementById('kHutangJml').innerText=jmlHutang+' transaksi belum bayar'; document.getElementById('kHutangLunas').innerText=fmt(totalLunasBulan); document.getElementById('kHutangHari').innerText=jmlHutang; }
+function bayarHutang(i){
+  if(!beli[i]) return;
+  var b=beli[i];
+  var sisaHutang = b.piutang!=null ? b.piutang : (b.status==='LUNAS' ? 0 : b.total);
+  var nominal = parseInt(prompt('Bayar hutang '+b.no+' - '+b.supplier+'\nSisa hutang: '+fmt(sisaHutang)+'\n\nMasukkan jumlah yang dibayar:', sisaHutang))||0;
+  if(nominal<=0) return;
+  if(nominal>sisaHutang) nominal=sisaHutang;
+  var metode = prompt('Metode bayar (CASH / TRANSFER / QRIS):','CASH')||'CASH';
+  b.dibayar=(b.dibayar||0)+nominal;
+  b.piutang=Math.max(0, b.total-(b.dibayar||0));
+  b.status = b.piutang<=0 ? 'LUNAS' : ((b.dibayar||0)>0 ? 'DP' : 'BELUM LUNAS');
+  pembayaran.unshift({tgl:new Date().toISOString().slice(0,10), jenis:'HUTANG', noRef:b.no, nama:b.supplier, jumlah:nominal, sisa:b.piutang, metode:metode.toUpperCase(), ket:'Bayar hutang '+b.no});
+  save(); rHutang(); rDash(); rPembayaran();
+  alert('✅ Dibayar '+fmt(nominal)+'. Sisa hutang: '+fmt(b.piutang));
+}
+function bayarSemuaHutang(){ var checks=document.querySelectorAll('.hCheck:checked'); if(!checks.length) return alert('Pilih hutang yang mau dibayar dulu'); var metode=prompt('Metode bayar massal (CASH / TRANSFER / QRIS):','CASH')||'CASH'; if(!confirm('Bayar'+checks.length+' hutang terpilih?')) return; checks.forEach(function(ch){ var i=parseInt(ch.getAttribute('data-i')); if(beli[i]){ var b=beli[i]; var sisa=b.piutang!=null?b.piutang:(b.status==='LUNAS'?0:b.total); if(sisa>0){ pembayaran.unshift({tgl:new Date().toISOString().slice(0,10),jenis:'HUTANG',noRef:b.no,nama:b.supplier,jumlah:sisa,sisa:0,metode:metode.toUpperCase(),ket:'Bayar massal hutang '+b.no}); } b.dibayar=b.total; b.piutang=0; b.status='LUNAS'; } }); save(); rHutang(); rBeliHist(); rPembayaran(); alert('✅ '+checks.length+' hutang berhasil dilunasi!'); }
 function checkAllHutang(v){ document.querySelectorAll('.hCheck').forEach(function(c){ c.checked=v; }); }
 function rNeraca(){
   if(!nStart.value) nStart.value=new Date(new Date().getFullYear(),new Date().getMonth(),1).toISOString().slice(0,10);
@@ -718,7 +830,7 @@ function rNeraca(){
   var invF=inv.filter(function(i){ return inPeriode(i.tgl); });
   var pengF=pengeluaran.filter(function(p){ return inPeriode(p.tgl); });
   var totPersediaan=0; master.forEach(function(b){ totPersediaan+=((stok[b.kode]&&stok[b.kode].s)||0)*(parseInt(b.beli)||0); });
-  var totPiutang=jualF.filter(function(x){ return x.statusBayar!=='LUNAS'; }).reduce(function(a,b){ return a+(parseInt(b.piutang)||0); },0);
+  var totPiutang=jual.filter(function(x){ return x.statusBayar!=='LUNAS'; }).reduce(function(a,b){ return a+(parseInt(b.piutang)||0); },0);
   var totPendapatan=jualF.reduce(function(a,b){ return a+(parseInt(b.total)||0); },0);
   var totPeng=pengF.reduce(function(a,b){ return a+(parseInt(b.nominal)||0); },0);
   var biayaGaji=pengF.filter(function(p){ return (p.kategori||'').toLowerCase().includes('gaji'); }).reduce(function(a,b){ return a+(parseInt(b.nominal)||0); },0);
@@ -726,8 +838,7 @@ function rNeraca(){
   var biayaLain=totPeng-biayaGaji-biayaSewa;
   var modal=(typeof window._lastModal!=='undefined'?window._lastModal:0); try{ var _me=(typeof nModal!=='undefined'&&nModal)?nModal:document.getElementById('nModal'); if(_me&&_me.value!==''&&_me.value!==null) modal=parseInt(_me.value)||modal; }catch(e){}
   var hutangBank=parseInt(nHutangBank.value)||0;
-  var pembelianF=beli.filter(function(p){ return inPeriode(p.tgl); });
-  var hutangDagang=pembelianF.filter(function(x){ return (x.status||'BELUM')!=='LUNAS'; }).reduce(function(a,b){ return a+(parseInt(b.total)||0); },0);
+  var hutangDagang=beli.filter(function(x){ return (x.status||'BELUM')!=='LUNAS'; }).reduce(function(a,b){ return a+(parseInt(b.piutang!=null?b.piutang:b.total)||0); },0);
 
   // --- ASET TETAP MASUK NERACA ---
   var _aset = window.aset || (typeof aset!=='undefined'?aset:[]) || [];
@@ -739,7 +850,7 @@ function rNeraca(){
     if(!harga || !umur) return;
     var susutBln=(harga-sisa)/umur;
     var tglBeli=a.tgl?new Date(a.tgl):new Date();
-    var blnPakai=(endDate.getFullYear()-tglBeli.getFullYear())*12+(endDate.getMonth()-tglBeli.getMonth());
+    var blnPakai=(endDate.getFullYear()-tglBeli.getFullYear())*12+(endDate.getMonth()-tglBeli.getMonth()) + 1;
     if(blnPakai<0) blnPakai=0;
     if(blnPakai>umur) blnPakai=umur;
     var akum=Math.round(susutBln*blnPakai);
@@ -747,9 +858,10 @@ function rNeraca(){
     _totalAkumAset+=akum;
   });
   var _totalBukuAset=_totalHargaAset-_totalAkumAset;
+  var _susutPeriodeNeraca=0; _aset.forEach(function(a){ var harga=Number(a.harga)||0; var sisa=Number(a.sisa)||0; var umur=Number(a.umur)||0; if(!harga||!umur) return; var susutBln=(harga-sisa)/umur; var tglBeli=a.tgl?new Date(a.tgl):new Date(); if(tglBeli>endDate) return; var mulai=tglBeli>startDate?tglBeli:startDate; var bln=(endDate.getFullYear()-mulai.getFullYear())*12+(endDate.getMonth()-mulai.getMonth())+1; var sudah=(mulai.getFullYear()-tglBeli.getFullYear())*12+(mulai.getMonth()-tglBeli.getMonth()); if(sudah<0) sudah=0; var sisaUmur=umur-sudah; if(bln>sisaUmur) bln=sisaUmur; if(bln<0) bln=0; _susutPeriodeNeraca+=susutBln*bln; });
 
   var totalKreditTanpaKas=hutangDagang+hutangBank+modal+totPendapatan+_totalAkumAset;
-  var totalDebitTanpaKas=totPiutang+totPersediaan+biayaGaji+biayaSewa+biayaLain+_totalHargaAset+_totalAkumAset;
+  var totalDebitTanpaKas=totPiutang+totPersediaan+biayaGaji+biayaSewa+biayaLain+_totalHargaAset+Math.round(_susutPeriodeNeraca);
   var kas=Math.round(totalKreditTanpaKas-totalDebitTanpaKas);
   if(kas<0) kas=0;
 
@@ -765,7 +877,7 @@ function rNeraca(){
     {nama:'Pendapatan Usaha',debit:0,kredit:totPendapatan},
     {nama:'Biaya Gaji Karyawan',debit:biayaGaji,kredit:0},
     {nama:'Biaya Sewa Gedung',debit:biayaSewa,kredit:0},
-    {nama:'Biaya Penyusutan Aset',debit:_totalAkumAset,kredit:0},
+    {nama:'Biaya Penyusutan Aset',debit:Math.round(_susutPeriodeNeraca),kredit:0},
     {nama:'Biaya Lain-Lain',debit:biayaLain,kredit:0}
   ];
   var tbody=document.getElementById('tbNeracaSaldo'); tbody.innerHTML='';
@@ -786,19 +898,19 @@ function cetakNeraca(){
   w.document.write('<html><head><title>Neraca</title>'+cssCetak()+'</head><body><div class="kop"><div><h1>MEGA MOTOR</h1><p>Jln. Cibadak No.32, Rawa Badak Utara, Kec. Koja - Jakarta Utara</p></div><div style="text-align:right"><div style="font-size:18px;font-weight:800">NERACA SALDO</div><div style="font-size:12px">'+document.getElementById('neracaPeriode').innerText+'</div></div></div><table><tr><th style="text-align:left">NAMA AKUN</th><th>DEBIT</th><th>KREDIT</th></tr>'+rows+'</table><div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:800;font-size:14px;border-top:2px solid #111;padding-top:8px"><span>Total Debit: '+document.getElementById('nTotalDebit').innerText+'</span><span>Total Kredit: '+document.getElementById('nTotalKredit').innerText+'</span></div><div style="text-align:center;margin-top:10px;padding:10px;border-radius:8px;font-weight:800;background:'+(document.getElementById('nTotalDebit').innerText==document.getElementById('nTotalKredit').innerText?'#dcfce7;color:#15803d':'#fee2e2;color:#dc2626')+'">'+document.getElementById('nBalanceInfo').innerText+'</div><div class="ttd"><div>Dibuat Oleh<br><div class="garis"><b>Admin</b></div></div><div>Jakarta, '+tglIndo(new Date().toISOString().slice(0,10))+'<br>Disetujui<br><div class="garis"><b>Owner</b></div></div></div><div class="footer">Dicetak: '+new Date().toLocaleString('id-ID')+' | MEGA MOTOR</div></body></html>');
   w.document.close(); setTimeout(function(){ w.print(); },300);
 }
-function resetAll(){ if(!confirm('Reset total?')) return; master=DEF.map(function(o){ return {kode:o.k,nama:o.n,beli:o.b,jualA:o.ja,jualB:o.jb,satuan:"PCS",isi:1,kategori:"Lainnya"}; }); stok={}; master.forEach(function(b){ stok[b.kode]={s:20,nama:b.nama}; }); jual=[]; inv=[]; sj=[]; beli=[]; pengeluaran=[]; save(); go('dash'); }
-function resetTransaksi(){ if(!confirm('Hapus semua transaksi?')) return; jual.forEach(function(j){ j.items.forEach(function(k){ stok[k.kode]={s:((stok[k.kode]&&stok[k.kode].s)||0)+k.qty}; }); }); jual=[]; inv=[]; sj=[]; beli=[]; peng=[]; pengeluaran=[]; hutang=[]; hutangBeli=[]; piutang=[]; save(); rDash(); rPeng(); rHutang(); rPiutang(); }
-(function(){ var lu=localStorage.getItem('mega_login'); var lp=document.getElementById('loginPage'); if(lu){ if(lp) lp.style.display='none'; setTimeout(applyRoleAccess,300); }else{ if(lp) lp.style.display='flex'; } })();
+function resetAll(){ if(!confirm('Reset total?')) return; master=DEF.map(function(o){ return {kode:o.k,nama:o.n,beli:o.b,jualA:o.ja,jualB:o.jb,satuan:"PCS",isi:1,kategori:"Lainnya"}; }); stok={}; master.forEach(function(b){ stok[b.kode]={s:20,nama:b.nama}; }); jual=[]; inv=[]; sj=[]; beli=[]; pengeluaran=[]; aset=[]; window.aset=aset; try{ localStorage.setItem('gudang_aset', JSON.stringify([])); }catch(e){} save(); go('dash'); }
+function resetTransaksi(){ if(!confirm('Hapus semua transaksi?')) return; jual.forEach(function(j){ j.items.forEach(function(k){ stok[k.kode]={s:((stok[k.kode]&&stok[k.kode].s)||0)+k.qty}; }); }); jual=[]; inv=[]; sj=[]; beli=[]; peng=[]; pengeluaran=[]; hutang=[]; hutangBeli=[]; piutang=[]; aset=[]; window.aset=aset; try{ localStorage.setItem('gudang_aset', JSON.stringify([])); }catch(e){} save(); rDash(); rPeng(); rHutang(); rPiutang(); }
+(function(){ var lu=localStorage.getItem('gudang_login'); var lp=document.getElementById('loginPage'); if(lu){ if(lp) lp.style.display='none'; setTimeout(applyRoleAccess,300); }else{ if(lp) lp.style.display='flex'; } })();
 go('dash'); initJual(); initBeli(); rDash(); rPeng(); rHutang(); rPiutang();
 if(!lStart.value) lStart.value=new Date(new Date().getFullYear(),new Date().getMonth(),1).toISOString().slice(0,10); if(!lEnd.value) lEnd.value=new Date().toISOString().slice(0,10); if(!pTgl.value) pTgl.value=new Date().toISOString().slice(0,10);
 if(jBarang) jBarang.addEventListener('input',function(){ updH(); renderSaran(jBarang.value,'jBarang','jSaran'); });
 if(bBarang) bBarang.addEventListener('input',function(){ renderSaran(bBarang.value,'bBarang','bSaran'); });
 if(bQty) bQty.addEventListener('input',updBeliTotal); if(bHarga) bHarga.addEventListener('input',updBeliTotal);
-try{ var lu2=JSON.parse(localStorage.getItem('mega_login')||'null'); var el2=document.getElementById('userInfo'); if(el2){ if(lu2) el2.innerText='Hi, '+(lu2.nama||lu2.username); else el2.innerText='Hi, Owner'; } }catch(e){}
+try{ var lu2=JSON.parse(localStorage.getItem('gudang_login')||'null'); var el2=document.getElementById('userInfo'); if(el2){ if(lu2) el2.innerText='Hi, '+(lu2.nama||lu2.username); else el2.innerText='Hi, Owner'; } }catch(e){}
 loadFirebaseScript();
 </script>
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
   const firebaseConfig = {
@@ -811,9 +923,9 @@ loadFirebaseScript();
     appId: "1:1053130109472:web:72516b48770bf1ebe18245"
   };
 
-  const app = initializeApp(firebaseConfig);
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
   const db = getDatabase(app);
-  const dbRef = ref(db, 'mega_v16');
+  const dbRef = ref(db, 'mega_gudang');
   window.fbRef = dbRef;
   window.fbSet = set;
 
@@ -822,15 +934,15 @@ loadFirebaseScript();
   get(dbRef).then(function(snap){
     var d = snap.val();
     if(d && d.master){
-      window.master=d.master||[]; window.stok=d.stok||{}; window.aset=d.aset||[]; aset = window.aset; window.beli=d.beli||[]; window.jual=d.jual||[]; window.inv=d.inv||[]; window.sj=d.sj||[]; window.pengeluaran = d.pengeluaran || d.peng || window.pengeluaran || [];
+      window.master=d.master||[]; window.stok=d.stok||{}; window.aset=d.aset||[]; aset = window.aset; window.beli=d.beli||[]; window.jual=d.jual||[]; window.pembayaran=d.pembayaran||[]; pembayaran=window.pembayaran; window.inv=d.inv||[]; window.sj=d.sj||[]; window.pengeluaran = d.pengeluaran || d.peng || window.pengeluaran || [];
 window.peng = window.pengeluaran;
       // ===== TAMBAHAN KATEGORI - TARUH DI SINI =====
       if(d.kategoriList && d.kategoriList.length){
         window.KATEGORI_LIST = d.kategoriList;
-        try{ localStorage.setItem('mm_kategori', JSON.stringify(d.kategoriList)); }catch(e){}
+        try{ localStorage.setItem('gudang_kategori', JSON.stringify(d.kategoriList)); }catch(e){}
       }
       // ===== AKHIR TAMBAHAN =====
-      try{ localStorage.setItem('mega_v16', JSON.stringify(d)); }catch(e){}
+      try{ localStorage.setItem('mega_gudang', JSON.stringify(d)); }catch(e){}
       if(typeof window.refreshAll==='function') window.refreshAll();
       if(typeof rAsset==='function') rAsset();
       console.log('✅ Data dari Firebase dimuat');
@@ -844,10 +956,10 @@ window.peng = window.pengeluaran;
   var d = snap.val();
   if(d && d.lastUpdate){
     var lokal = {};
-    try{ lokal = JSON.parse(localStorage.getItem('mega_v16')||'{}'); }catch(e){}
+    try{ lokal = JSON.parse(localStorage.getItem('mega_gudang')||'{}'); }catch(e){}
     if(!window._sudahLoadFirebase || d.lastUpdate !== lokal.lastUpdate){
     window._sudahLoadFirebase = true;
-      window.master=d.master||[]; window.stok=d.stok||{}; window.aset=d.aset||[]; aset = window.aset; window.beli=d.beli||[]; window.jual=d.jual||[]; window.inv=d.inv||[]; window.sj=d.sj||[]; window.peng=d.peng||d.pengeluaran||[]; window.pengeluaran=window.peng; window.hutang=d.hutang||d.hutangBeli||[]; window.hutangBeli=window.hutang;
+      window.master=d.master||[]; window.stok=d.stok||{}; window.aset=d.aset||[]; aset = window.aset; window.beli=d.beli||[]; window.jual=d.jual||[]; window.pembayaran=d.pembayaran||[]; pembayaran=window.pembayaran; window.inv=d.inv||[]; window.sj=d.sj||[]; window.peng=d.peng||d.pengeluaran||[]; window.pengeluaran=window.peng; window.hutang=d.hutang||d.hutangBeli||[]; window.hutangBeli=window.hutang;
 
       // LOAD MODAL & HUTANG BANK DARI FIREBASE
       var _m = (d.modal!==undefined?d.modal:(d.nModal!==undefined?d.nModal:null));
@@ -867,7 +979,7 @@ window.peng = window.pengeluaran;
         }catch(e){}
       }
 
-      try{ localStorage.setItem('mega_v16', JSON.stringify(d)); }catch(e){}
+      try{ localStorage.setItem('mega_gudang', JSON.stringify(d)); }catch(e){}
       if(typeof window.refreshAll==='function') window.refreshAll();
       if(typeof rAsset==='function') rAsset();
       if(typeof rNeraca==='function') rNeraca();
@@ -934,20 +1046,13 @@ document.addEventListener('click', function(e){
 var PIN_OWNER = 'MEGA1234'; // <-- GANTI PIN BAPAK
 
 function cekAkunGudang(){
-  var semua = '';
-  try{ semua += JSON.stringify(localStorage) + ' ' + JSON.stringify(sessionStorage); }catch(e){}
-  try{ semua += ' ' + (window.role||'') + ' ' + (window.currentUser||'') + ' ' + (window.user||'') + ' ' + (window.namaUser||''); }catch(e){}
+  // HANYA kunci kalau role login-nya benar-benar gudang / viewer.
+  // Jangan cek kata 'gudang' di seluruh halaman, karena ini aplikasi Gudang, pasti selalu ketemu.
   try{
-    var u = JSON.parse(localStorage.getItem('mega_user')||localStorage.getItem('currentUser')||localStorage.getItem('user')||'null');
-    if(u) semua += ' ' + JSON.stringify(u);
-  }catch(e){}
-  semua += ' ' + (document.body.innerText||'');
-  var s = semua.toLowerCase();
-  // Cek yang paling sering dipakai: role, level, jabatan = gudang
-  if(s.indexOf('gudang')>=0) return true;
-  if(semua.indexOf('tamu')>=0) return true;
-  if(semua.indexOf('guest')>=0) return true;
-  return false;
+    var lu = JSON.parse(localStorage.getItem('gudang_login')||'null');
+    if(!lu) return false;
+    return (lu.role==='gudang' || lu.role==='viewer');
+  }catch(e){ return false; }
 }
 
 // Ini yang bikin tombol jadi 🔒, tanpa peduli nama fungsinya
@@ -979,7 +1084,13 @@ document.addEventListener('click', function(e){
 
 // Tandai tombol jadi 🔒
 setInterval(function(){
-  if(!cekAkunGudang()) return;
+  if(!cekAkunGudang()){
+    // Owner: bersihkan gembok yang sudah terlanjur nempel
+    document.querySelectorAll('button').forEach(function(b){
+      if((b.innerText||'').indexOf('🔒 ')===0) b.innerText = (b.innerText||'').replace('🔒 ','');
+    });
+    return;
+  }
   document.querySelectorAll('button').forEach(function(b){
     var t = (b.innerText||'').trim();
     if((t==='Edit' || t==='Hapus' || t==='✏️ Edit' || t==='🗑 Hapus') && t.indexOf('🔒')<0){
@@ -989,16 +1100,16 @@ setInterval(function(){
 }, 800);
 
 // ===== AUTO LOGOUT =====
-var IDLE_MENIT = 15; // <-- ganti di sini kalau mau, misal 10 atau 30
+var IDLE_MENIT = 30; // <-- ganti di sini kalau mau, misal 10 atau 30
 var timerIdle = null;
 
 function doLogoutIdle(){
   // Kalau memang belum login, jangan ngapa-ngapain
   // Biar tulisan "Auto logout" tidak muncul terus di halaman login
   var lu = null;
-  try{ lu = JSON.parse(localStorage.getItem('mega_login')||'null'); }catch(e){}
+  try{ lu = JSON.parse(localStorage.getItem('gudang_login')||'null'); }catch(e){}
   if(!lu) return;
-  localStorage.removeItem('mega_login');
+  localStorage.removeItem('gudang_login');
   var lg = document.getElementById('loginPage');
   if(lg) lg.style.display = 'flex';
   var msg = document.getElementById('loginMsg');
